@@ -1,0 +1,12 @@
+*.o
+*.so
+.DS_Store
+__pycache__/
+multi_kernel_sos_test
+energy_zd_and_ext_test
+fast_fourier_eval
+bispectrum_m1
+bispectrum_m2
+mollifier_m1
+mollifier_opt
+feng_przz*
