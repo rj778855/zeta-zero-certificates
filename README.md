@@ -39,6 +39,20 @@ All Lean 4 theorems build cleanly inside `ZetaZerosV2` with zero warnings and ze
    - **$USp$ / $SO_{\mathrm{odd}}$ ($\sigma = 2/3$):** $\mathbb{P}_{USp}(m_0 \ge 4) = \mathbb{P}_{SO^-}(m_0 \ge 5) < 0.01837$ (`< 1.84%` vs `2.87%` 1-level) and $\mathbb{P}_{USp}(m_0 \ge 6) < 0.00464$ (`< 0.47%` vs `0.95%` $X^3$).
    - **Hughes–Miller (2007) $\sigma = 1/2$:** $\mathbb{P}_{SO^+}(m_0 \ge 4) < 0.2095$ (beats 1-level $\sigma = 2$ `0.2162`) and $\mathbb{P}_{USp}(m_0 \ge 4) < 0.04578$.
 
+### Module 4: `lean/LukacsTailMarkovCertificates.lean` (Exact Fejér Cumulant Integrals & Lukács Tail-Markov Records)
+10. **Exact End-to-End `intervalIntegral` Proofs of Fejér Cumulants:**
+    - `fejer_half_k2_integral`: proves $4 \int_0^{1/2} u (2(1-2u))^2 du = 1/3$.
+    - `fejer_two_thirds_k2_cross_integral`: proves the reflection cross-term equals $1/192$, giving exact $\kappa_2(SO_{\mathrm{even}}) = 65/192$ and $\kappa_2(USp/SO_{\mathrm{odd}}) = 21/64$.
+    - `fejer_half_k3_integral`: proves the exact 3D Hughes–Miller integral equals $-s/180$.
+11. **Theorems 12 & 13 (Degree-3 Lukács Tail-Markov $Q_{3,a}(x) = x(x - a)^2$, $0 \le a < r$):**
+    - Cuts `71%–86%` off unshifted $X^3$ and beats even 4-level centered moments on $SO_{\mathrm{even}}$ ($r = 4$):
+      - $SO_{\mathrm{even}}$ ($\sigma = 2/3$): $\mathbb{P}(m_0 \ge 4) < \mathbf{0.03873}$ (`< 3.88%`) and $\mathbb{P}(m_0 \ge 6) < \mathbf{0.00628}$ (`< 0.63%`).
+      - $USp$ / $SO_{\mathrm{odd}}$ ($\sigma = 2/3$): $\mathbb{P}_{USp}(m_0 \ge 4) = \mathbb{P}_{SO^-}(m_0 \ge 5) < \mathbf{0.00936}$ (`< 0.94%`) and $\mathbb{P}_{USp}(m_0 \ge 6) < \mathbf{0.00210}$ (`< 0.21%`).
+12. **Theorems 14 & 15 (Degree-4 Lukács Tail-Markov $Q_{4,c_1,c_2}(x) = (1 + c_1(x-r) + c_2(x-r)^2)^2$, $c_1, c_2 \ge 0$):**
+    - Strictly beats centered 4th-moment bounds $(X - \mu)^4 / (r - \mu)^4$ (Dutta–Miller 2022) by `31%–39%` across all three families at $\sigma = 1/2$ ($\kappa_4 = \pm 4/105$):
+      - $SO_{\mathrm{even}}$: $\mathbb{P}(m_0 \ge 4) < \mathbf{0.0450}$ (vs `7.34%`) and $\mathbb{P}(m_0 \ge 6) < \mathbf{0.00171}$ (vs `0.248%`).
+      - $USp$ / $SO_{\mathrm{odd}}$: $\mathbb{P}_{USp}(m_0 \ge 4) < \mathbf{0.00484}$ (vs `0.756%`) and $\mathbb{P}_{USp}(m_0 \ge 6) < \mathbf{0.00049}$ (vs `0.072%`).
+
 ### Multi-Piece Feng / PRZZ 128-Bit Quad-Precision Verification (`c99/feng_verify_quad.c`)
 - **2-piece Feng ($k = 0, 2$, $\theta = 4/7$):** $\kappa = 0.4172487$ (`M3-A`, beats Feng 2012's `0.4128` and `5/12 = 0.416667`).
 - **3-piece PRZZ ($k = 0, 2, 3$, $\theta = 4/7$):** $\kappa = 0.4172931$ (`M3-B`, reproduces PRZZ 2019 `0.417293` to 6 digits) and simple zeros $\kappa^* = 0.4075128$ (`M3-C`, reproduces PRZZ `0.407511`).
