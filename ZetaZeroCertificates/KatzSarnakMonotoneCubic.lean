@@ -23,7 +23,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZetaZeros.KatzSarnakMonotoneCubic
+namespace ZetaZeroCertificates.KatzSarnakMonotoneCubic
 
 open Finset
 
@@ -149,7 +149,7 @@ theorem katz_sarnak_SO_even_sigma_2_3 :
 
 /-- **Theorem 10 (`USp` and shifted `SO_odd`, Fejér `sigma = 2/3`):**
 With exact Fejér cumulants `k1 = 1`, `k2 = 21/64`, `k3 = 73/1280`:
-- At `a = 14/25`: `P_USp(m0 >= 4) = P_SO-(m0 >= 5) < 0.01837` (vs `0.0287` 1-lvl, `0.0319` `x^3`).
+- At `a = 14/25`: `P_USp(m0 >= 4) = P_SO-(m0 >= 5) < 0.01837` (vs `0.0287` 1-lvl).
 - At `a = 3/5`: `P_USp(m0 >= 6) = P_SO-(m0 >= 7) < 0.00464` (vs 2-level `0.0137`, `x^3` `0.0095`). -/
 theorem katz_sarnak_USp_SO_odd_sigma_2_3 :
     monoCubicBound 1 (21 / 64) (73 / 1280) (14 / 25) 4 < 0.01837 ∧
@@ -171,4 +171,4 @@ theorem katz_sarnak_HM07_sigma_half :
   unfold monoCubicBound
   refine ⟨by norm_num, by norm_num, by norm_num, by norm_num⟩
 
-end ZetaZeros.KatzSarnakMonotoneCubic
+end ZetaZeroCertificates.KatzSarnakMonotoneCubic

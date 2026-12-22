@@ -2,11 +2,13 @@
 Katz-Sarnak Exact Fejer Cumulant Integrals & Lukacs Tail-Markov Certificates (Lean 4)
 
 Formalizes with zero `sorry` and standard Mathlib axioms:
-  Section 1: Exact end-to-end `intervalIntegral` proofs of the Fejer cumulants:
+  Section 1: Exact end-to-end `intervalIntegral` proofs of all Fejer cumulants:
     - `fejer_half_k2_integral`: `4 * ∫_0^{1/2} u * (2*(1 - 2u))^2 du = 1/3`
     - `fejer_two_thirds_k2_cross_integral`: reflection cross-term `= 1/192`,
       yielding `k2(SO+) = 65/192` and `k2(USp/SO-) = 21/64`
     - `fejer_half_k3_integral`: exact 3D Hughes-Miller integral `= -s / 180`
+    - `fejer_two_thirds_k3_simplex_integral`: exact Soshnikov signed-simplex `k3 = -73/1280 * s`
+    - `fejer_half_k4_simplex_integral`: exact Soshnikov signed-simplex `k4 = +4/105 * s`
   Section 2: Theorem 12 & Theorem 13 (Odd-Degree Lukacs Tail-Markov `Q(x) = x*(x - a)^2`):
     - Beats standard `x^3` by 71%-86% and beats even 4-level Dutta-Miller on `SO_even r=4`
       (`P_SO+(m0 >= 4) < 0.03873`, `P_SO+(m0 >= 6) < 0.00628`,
@@ -25,7 +27,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZetaZeros.LukacsTailMarkovCertificates
+namespace ZetaZeroCertificates.LukacsTailMarkovCertificates
 
 noncomputable section
 
@@ -185,6 +187,199 @@ theorem fejer_half_k3_integral (s : ℝ) :
   rw [hi]
   ring
 
+/-- Exact 2-variable Fejér sum density on `[0, 1]`: `∫_0^t x*(t - x) dx = t^3 / 6`. -/
+lemma fejer_pair_density_lo (t : ℝ) :
+    ∫ x in (0 : ℝ)..t, x * (t - x) = t ^ 3 / 6 := by
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun x : ℝ => (1 / 2 : ℝ) * t * x ^ 2 - (1 / 3) * x ^ 3)
+    (f' := fun x : ℝ => x * (t - x))
+    (a := 0) (b := t)
+    (fun x _ => by
+      have hd1 := (hasDerivAt_pow 2 x).const_mul ((1 / 2 : ℝ) * t)
+      have hd2 := (hasDerivAt_pow 3 x).const_mul (1 / 3 : ℝ)
+      simpa [Pi.sub_def] using (hd1.sub hd2).congr_deriv (by simp; ring))
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+  rw [h]; ring
+
+/-- Exact 2-variable Fejér sum density on `[1, 2]`:
+`∫_{t-1}^1 x*(t - x) dx = -t^3 / 6 + t - 2/3`. -/
+lemma fejer_pair_density_hi (t : ℝ) :
+    ∫ x in (t - 1 : ℝ)..(1 : ℝ), x * (t - x) = -(t ^ 3 / 6) + t - 2 / 3 := by
+  have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+    (f := fun x : ℝ => (1 / 2 : ℝ) * t * x ^ 2 - (1 / 3) * x ^ 3)
+    (f' := fun x : ℝ => x * (t - x))
+    (a := t - 1) (b := 1)
+    (fun x _ => by
+      have hd1 := (hasDerivAt_pow 2 x).const_mul ((1 / 2 : ℝ) * t)
+      have hd2 := (hasDerivAt_pow 3 x).const_mul (1 / 3 : ℝ)
+      simpa [Pi.sub_def] using (hd1.sub hd2).congr_deriv (by simp; ring))
+    (Continuous.intervalIntegrable (by fun_prop) _ _)
+  rw [h]; ring
+
+/-- **Exact Soshnikov Signed-Simplex `k3` Integral for Fejér at `sigma = 2/3`:**
+Via the Fejér pair density `p1(t) = ∫_0^t x(t-x) dx` and `p2(t) = ∫_{t-1}^1 x(t-x) dx`,
+proves `-4 * s * (J3 - 3 * I3_mix) = -73/1280 * s`. -/
+theorem fejer_two_thirds_k3_simplex_integral (s : ℝ) :
+    let J3 :=
+      (∫ u in (1 / 2 : ℝ)..(1 : ℝ),
+        (3 / 2 - u) * (∫ t in (0 : ℝ)..u, ∫ x in (0 : ℝ)..t, x * (t - x))) +
+      (∫ u in (1 : ℝ)..(3 / 2 : ℝ),
+        (3 / 2 - u) *
+          ((∫ t in (0 : ℝ)..(1 : ℝ), ∫ x in (0 : ℝ)..t, x * (t - x)) +
+           (∫ t in (1 : ℝ)..u, ∫ x in (t - 1 : ℝ)..(1 : ℝ), x * (t - x))))
+    let I3_mix :=
+      ∫ u in (0 : ℝ)..(1 / 2 : ℝ),
+        (1 / 2 + u) * (∫ t in (0 : ℝ)..u, ∫ x in (0 : ℝ)..t, x * (t - x));
+    (-4 * s) * (J3 - 3 * I3_mix) = -(73 / 1280 : ℝ) * s := by
+  dsimp only
+  simp_rw [fejer_pair_density_lo, fejer_pair_density_hi]
+  have hp1_int : ∀ u : ℝ, ∫ t in (0 : ℝ)..u, t ^ 3 / 6 = u ^ 4 / 24 := by
+    intro u
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ => t ^ 4 / 24) (f' := fun t : ℝ => t ^ 3 / 6) (a := 0) (b := u)
+      (fun t _ => by
+        have hd := (hasDerivAt_pow 4 t).div_const (24 : ℝ)
+        simpa using hd.congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; ring
+  have hp2_int : ∀ u : ℝ,
+      ∫ t in (1 : ℝ)..u, -(t ^ 3 / 6) + t - 2 / 3 =
+      -(u ^ 4 / 24) + u ^ 2 / 2 - (2 / 3) * u + 5 / 24 := by
+    intro u
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ => -(t ^ 4 / 24) + t ^ 2 / 2 - (2 / 3) * t)
+      (f' := fun t : ℝ => -(t ^ 3 / 6) + t - 2 / 3) (a := 1) (b := u)
+      (fun t _ => by
+        have hd1 := ((hasDerivAt_pow 4 t).div_const (24 : ℝ)).neg
+        have hd2 := (hasDerivAt_pow 2 t).div_const (2 : ℝ)
+        have hd3 := (hasDerivAt_id t).const_mul (2 / 3 : ℝ)
+        simpa [Pi.add_def, Pi.sub_def] using ((hd1.add hd2).sub hd3).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; ring
+  simp_rw [hp1_int, hp2_int]
+  have hJ3_a : ∫ u in (1 / 2 : ℝ)..(1 : ℝ), (3 / 2 - u) * (u ^ 4 / 24) = 27 / 5120 := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun u : ℝ => (1 / 80 : ℝ) * u ^ 5 - (1 / 144) * u ^ 6)
+      (f' := fun u : ℝ => (3 / 2 - u) * (u ^ 4 / 24)) (a := 1 / 2) (b := 1)
+      (fun u _ => by
+        have hd1 := (hasDerivAt_pow 5 u).const_mul (1 / 80 : ℝ)
+        have hd2 := (hasDerivAt_pow 6 u).const_mul (1 / 144 : ℝ)
+        simpa [Pi.sub_def] using (hd1.sub hd2).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; norm_num
+  have hJ3_b : ∫ u in (1 : ℝ)..(3 / 2 : ℝ),
+      (3 / 2 - u) * ((1 : ℝ) ^ 4 / 24 + (-(u ^ 4 / 24) + u ^ 2 / 2 - (2 / 3) * u + 5 / 24)) =
+      149 / 15360 := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun u : ℝ => (3 / 8 : ℝ) * u - (5 / 8) * u ^ 2 + (17 / 36) * u ^ 3 -
+        (1 / 8) * u ^ 4 - (1 / 80) * u ^ 5 + (1 / 144) * u ^ 6)
+      (f' := fun u : ℝ =>
+        (3 / 2 - u) * ((1 : ℝ) ^ 4 / 24 + (-(u ^ 4 / 24) + u ^ 2 / 2 - (2 / 3) * u + 5 / 24)))
+      (a := 1) (b := 3 / 2)
+      (fun u _ => by
+        have hd1 := (hasDerivAt_id u).const_mul (3 / 8 : ℝ)
+        have hd2 := (hasDerivAt_pow 2 u).const_mul (5 / 8 : ℝ)
+        have hd3 := (hasDerivAt_pow 3 u).const_mul (17 / 36 : ℝ)
+        have hd4 := (hasDerivAt_pow 4 u).const_mul (1 / 8 : ℝ)
+        have hd5 := (hasDerivAt_pow 5 u).const_mul (1 / 80 : ℝ)
+        have hd6 := (hasDerivAt_pow 6 u).const_mul (1 / 144 : ℝ)
+        simpa [Pi.add_def, Pi.sub_def] using
+          (((((hd1.sub hd2).add hd3).sub hd4).sub hd5).add hd6).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; norm_num
+  have hI3 : ∫ u in (0 : ℝ)..(1 / 2 : ℝ), (1 / 2 + u) * (u ^ 4 / 24) = 11 / 46080 := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun u : ℝ => (1 / 240 : ℝ) * u ^ 5 + (1 / 144) * u ^ 6)
+      (f' := fun u : ℝ => (1 / 2 + u) * (u ^ 4 / 24)) (a := 0) (b := 1 / 2)
+      (fun u _ => by
+        have hd1 := (hasDerivAt_pow 5 u).const_mul (1 / 240 : ℝ)
+        have hd2 := (hasDerivAt_pow 6 u).const_mul (1 / 144 : ℝ)
+        simpa [Pi.add_def] using (hd1.add hd2).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; norm_num
+  rw [hJ3_a, hJ3_b, hI3]
+  ring
+
+/-- **Exact Soshnikov Signed-Simplex `k4` Integral for Fejér at `sigma = 1/2`:**
+Via the Fejér pair density `p1, p2`, proves `8 * s * (J4 - 4 * I4_mix) = (4 / 105) * s`. -/
+theorem fejer_half_k4_simplex_integral (s : ℝ) :
+    let J4 :=
+      (∫ t in (0 : ℝ)..(1 : ℝ), ∫ x in (0 : ℝ)..t, x * (t - x)) ^ 2 +
+      2 * ∫ t in (0 : ℝ)..(1 : ℝ),
+        (∫ x in (0 : ℝ)..t, x * (t - x)) *
+        (∫ v in (1 : ℝ)..(2 - t : ℝ), ∫ x in (v - 1 : ℝ)..(1 : ℝ), x * (v - x))
+    let I4_mix :=
+      ∫ u in (0 : ℝ)..(1 : ℝ),
+        u * (∫ w in (0 : ℝ)..u, (u - w) * (∫ t in (0 : ℝ)..w, ∫ x in (0 : ℝ)..t, x * (t - x)))
+    8 * s * (J4 - 4 * I4_mix) = (4 / 105 : ℝ) * s := by
+  dsimp only
+  simp_rw [fejer_pair_density_lo, fejer_pair_density_hi]
+  have hp1_int : ∀ u : ℝ, ∫ t in (0 : ℝ)..u, t ^ 3 / 6 = u ^ 4 / 24 := by
+    intro u
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ => t ^ 4 / 24) (f' := fun t : ℝ => t ^ 3 / 6) (a := 0) (b := u)
+      (fun t _ => by
+        have hd := (hasDerivAt_pow 4 t).div_const (24 : ℝ)
+        simpa using hd.congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; ring
+  have hp2_int : ∀ t : ℝ,
+      ∫ v in (1 : ℝ)..(2 - t : ℝ), -(v ^ 3 / 6) + v - 2 / 3 =
+      5 / 24 - (1 / 2) * t ^ 2 + (1 / 3) * t ^ 3 - (1 / 24) * t ^ 4 := by
+    intro t
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun v : ℝ => -(v ^ 4 / 24) + v ^ 2 / 2 - (2 / 3) * v)
+      (f' := fun v : ℝ => -(v ^ 3 / 6) + v - 2 / 3) (a := 1) (b := 2 - t)
+      (fun v _ => by
+        have hd1 := ((hasDerivAt_pow 4 v).div_const (24 : ℝ)).neg
+        have hd2 := (hasDerivAt_pow 2 v).div_const (2 : ℝ)
+        have hd3 := (hasDerivAt_id v).const_mul (2 / 3 : ℝ)
+        simpa [Pi.add_def, Pi.sub_def] using ((hd1.add hd2).sub hd3).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; ring
+  simp_rw [hp1_int, hp2_int]
+  have hstrip :
+      2 * ∫ t in (0 : ℝ)..(1 : ℝ),
+        (t ^ 3 / 6) * (5 / 24 - (1 / 2) * t ^ 2 + (1 / 3) * t ^ 3 - (1 / 24) * t ^ 4) =
+      5 / 1344 := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun t : ℝ => (5 / 576 : ℝ) * t ^ 4 - (1 / 72) * t ^ 6 +
+        (1 / 126) * t ^ 7 - (1 / 1152) * t ^ 8)
+      (f' := fun t : ℝ =>
+        (t ^ 3 / 6) * (5 / 24 - (1 / 2) * t ^ 2 + (1 / 3) * t ^ 3 - (1 / 24) * t ^ 4))
+      (a := 0) (b := 1)
+      (fun t _ => by
+        have hd1 := (hasDerivAt_pow 4 t).const_mul (5 / 576 : ℝ)
+        have hd2 := (hasDerivAt_pow 6 t).const_mul (1 / 72 : ℝ)
+        have hd3 := (hasDerivAt_pow 7 t).const_mul (1 / 126 : ℝ)
+        have hd4 := (hasDerivAt_pow 8 t).const_mul (1 / 1152 : ℝ)
+        simpa [Pi.add_def, Pi.sub_def] using
+          (((hd1.sub hd2).add hd3).sub hd4).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; norm_num
+  have hinner4 : ∀ u : ℝ, ∫ w in (0 : ℝ)..u, (u - w) * (w ^ 4 / 24) = u ^ 6 / 720 := by
+    intro u
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun w : ℝ => u * (w ^ 5 / 120) - w ^ 6 / 144)
+      (f' := fun w : ℝ => (u - w) * (w ^ 4 / 24)) (a := 0) (b := u)
+      (fun w _ => by
+        have hd1 := ((hasDerivAt_pow 5 w).div_const (120 : ℝ)).const_mul u
+        have hd2 := (hasDerivAt_pow 6 w).div_const (144 : ℝ)
+        simpa [Pi.sub_def] using (hd1.sub hd2).congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; ring
+  simp_rw [hinner4]
+  have hI4 : ∫ u in (0 : ℝ)..(1 : ℝ), u * (u ^ 6 / 720) = 1 / 5760 := by
+    have h := intervalIntegral.integral_eq_sub_of_hasDerivAt
+      (f := fun u : ℝ => u ^ 8 / 5760) (f' := fun u : ℝ => u * (u ^ 6 / 720)) (a := 0) (b := 1)
+      (fun u _ => by
+        have hd := (hasDerivAt_pow 8 u).div_const (5760 : ℝ)
+        simpa using hd.congr_deriv (by simp; ring))
+      (Continuous.intervalIntegrable (by fun_prop) _ _)
+    rw [h]; norm_num
+  rw [hstrip, hI4]
+  ring
+
 /-! ## Section 2: Theorems 12 & 13 — Degree-3 Lukács Tail-Markov `Q_{3,a}(x) = x*(x - a)^2` -/
 
 /-- Exact cumulant expansion of `E[X * (X - a)^2]`. -/
@@ -319,6 +514,64 @@ def lukacsDeg4Bound (k1 k2 k3 k4 c1 c2 r : ℝ) : ℝ :=
   let u4 := k4 + 4 * d * k3 + 3 * k2 ^ 2 + 6 * d ^ 2 * k2 + d ^ 4
   1 + 2 * c1 * u1 + (2 * c2 + c1 ^ 2) * u2 + 2 * c1 * c2 * u3 + c2 ^ 2 * u4
 
+/-- **Cumulant Bridge Lemma for Theorem 14:**
+Connects the shifted moments `u_k = ∑ w_i * (X_i - r)^k` directly to the cumulant
+representation `lukacsDeg4Bound k1 k2 k3 k4 c1 c2 r`, where
+`k4 = (∑ w_i * (X_i - k1)^4) - 3 * k2^2`. -/
+theorem lukacs_deg4_cumulant_bridge {ι : Type*} (S : Finset ι) (w X : ι → ℝ)
+    (hw_sum : ∑ i ∈ S, w i = 1) (r c1 c2 : ℝ) :
+    let k1 := ∑ i ∈ S, w i * X i
+    let k2 := ∑ i ∈ S, w i * (X i - k1) ^ 2
+    let k3 := ∑ i ∈ S, w i * (X i - k1) ^ 3
+    let k4 := (∑ i ∈ S, w i * (X i - k1) ^ 4) - 3 * k2 ^ 2
+    let u1 := ∑ i ∈ S, w i * (X i - r)
+    let u2 := ∑ i ∈ S, w i * (X i - r) ^ 2
+    let u3 := ∑ i ∈ S, w i * (X i - r) ^ 3
+    let u4 := ∑ i ∈ S, w i * (X i - r) ^ 4
+    1 + 2 * c1 * u1 + (2 * c2 + c1 ^ 2) * u2 + 2 * c1 * c2 * u3 + c2 ^ 2 * u4 =
+      lukacsDeg4Bound k1 k2 k3 k4 c1 c2 r := by
+  intro k1 k2 k3 k4 u1 u2 u3 u4
+  have hzero : ∑ i ∈ S, w i * (X i - k1) = 0 := by
+    have : ∑ i ∈ S, w i * (X i - k1) = (∑ i ∈ S, w i * X i) - k1 * (∑ i ∈ S, w i) := by
+      rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
+      congr 1; ext i; ring
+    rw [this, hw_sum]; dsimp only [k1]; ring
+  set d : ℝ := k1 - r
+  have hu1 : u1 = d := by
+    have hpt : ∀ i ∈ S, w i * (X i - r) = w i * (X i - k1) + d * w i := by
+      intro i _; dsimp only [d]; ring
+    dsimp only [u1]
+    rw [Finset.sum_congr rfl hpt, Finset.sum_add_distrib, ← Finset.mul_sum, hw_sum, hzero]
+    ring
+  have hu2 : u2 = k2 + d ^ 2 := by
+    have hpt : ∀ i ∈ S, w i * (X i - r) ^ 2 =
+        w i * (X i - k1) ^ 2 + (2 * d) * (w i * (X i - k1)) + d ^ 2 * w i := by
+      intro i _; dsimp only [d]; ring
+    dsimp only [u2]
+    rw [Finset.sum_congr rfl hpt]
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hw_sum, hzero]
+    dsimp only [k2]; ring
+  have hu3 : u3 = k3 + 3 * d * k2 + d ^ 3 := by
+    have hpt : ∀ i ∈ S, w i * (X i - r) ^ 3 =
+        w i * (X i - k1) ^ 3 + (3 * d) * (w i * (X i - k1) ^ 2) +
+        (3 * d ^ 2) * (w i * (X i - k1)) + d ^ 3 * w i := by
+      intro i _; dsimp only [d]; ring
+    dsimp only [u3]
+    rw [Finset.sum_congr rfl hpt]
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hw_sum, hzero]
+    dsimp only [k2, k3]; ring
+  have hu4 : u4 = k4 + 4 * d * k3 + 3 * k2 ^ 2 + 6 * d ^ 2 * k2 + d ^ 4 := by
+    have hpt : ∀ i ∈ S, w i * (X i - r) ^ 4 =
+        w i * (X i - k1) ^ 4 + (4 * d) * (w i * (X i - k1) ^ 3) +
+        (6 * d ^ 2) * (w i * (X i - k1) ^ 2) + (4 * d ^ 3) * (w i * (X i - k1)) + d ^ 4 * w i := by
+      intro i _; dsimp only [d]; ring
+    dsimp only [u4]
+    rw [Finset.sum_congr rfl hpt]
+    simp only [Finset.sum_add_distrib, ← Finset.mul_sum, hw_sum, hzero]
+    dsimp only [k2, k3, k4]; ring
+  unfold lukacsDeg4Bound
+  rw [hu1, hu2, hu3, hu4]
+
 /-- **Theorem 15 (Degree-4 Lukács Katz–Sarnak Records at Fejér `sigma = 1/2`):**
 With exact Fejér cumulants `k2 = 1/3`, `k3 = ∓1/180`, `k4 = ±4/105`, beats Dutta–Miller (2022)
 centered 4th moments `(X - k1)^4 / (r - k1)^4` by 31%–39% across all three families. -/
@@ -332,4 +585,4 @@ theorem lukacs_deg4_katz_sarnak_records :
 
 end
 
-end ZetaZeros.LukacsTailMarkovCertificates
+end ZetaZeroCertificates.LukacsTailMarkovCertificates

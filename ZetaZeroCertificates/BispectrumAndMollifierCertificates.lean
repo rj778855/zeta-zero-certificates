@@ -20,7 +20,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZetaZeros.BispectrumAndMollifierCertificates
+namespace ZetaZeroCertificates.BispectrumAndMollifierCertificates
 
 noncomputable section
 
@@ -418,4 +418,4 @@ theorem theorem7_conrey_critical_zeros_cert :
 
 end
 
-end ZetaZeros.BispectrumAndMollifierCertificates
+end ZetaZeroCertificates.BispectrumAndMollifierCertificates

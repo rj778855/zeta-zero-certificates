@@ -1,5 +1,7 @@
+.lake/
 *.o
 *.so
+*.log
 .DS_Store
 __pycache__/
 multi_kernel_sos_test
@@ -10,3 +12,5 @@ bispectrum_m2
 mollifier_m1
 mollifier_opt
 feng_przz*
+ks_zero_token_daemon
+lfunc_bispectrum_opt

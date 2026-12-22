@@ -18,7 +18,7 @@ public import Mathlib.Tactic
 
 @[expose] public section
 
-namespace ZetaZeros.ObstructionCertificates
+namespace ZetaZeroCertificates.ObstructionCertificates
 
 open Finset Real
 
@@ -616,4 +616,4 @@ theorem theorem4_multi_channel_sos_floor
     _ = ∑ j ∈ S, C * (I j) ^ 2 := Finset.mul_sum S _ C
     _ ≤ ∑ j ∈ S, J j := Finset.sum_le_sum hch
 
-end ZetaZeros.ObstructionCertificates
+end ZetaZeroCertificates.ObstructionCertificates

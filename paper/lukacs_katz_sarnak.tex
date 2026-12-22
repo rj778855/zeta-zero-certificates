@@ -1,0 +1,126 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\SOe}{\mathrm{SO}(\mathrm{even})}
+\newcommand{\SOo}{\mathrm{SO}(\mathrm{odd})}
+\newcommand{\USp}{\mathrm{USp}}
+
+\title[Luk\'acs Tail-Markov Bounds for Low-Lying Zeros]{Luk\'acs Tail-Markov Polynomials and Machine-Verified High-Rank Vanishing Bounds for $L$-Functions}
+\author{Zeta Zero Certificates Contributors}
+\date{December 21, 2026}
+
+\begin{document}
+
+\begin{abstract}
+We apply nonnegative Luk\'acs tail polynomials on $[0,\infty)$ to $n$-level density moments of low-lying zeros in families of $L$-functions with orthogonal ($\SOe$, $\SOo$) and symplectic ($\USp$) symmetry. Unlike single centered even moments $(X-\mu)^{2k}/(r-\mu)^{2k}$ (Hughes--Miller 2007; Dutta--Miller 2024), the odd-degree Luk\'acs polynomial $Q_{3,a}(x) = x(x-a)^2$ ($0 \le a < r$) unlocks the $n=3$ moment with maximal Fourier support $(-2/3, 2/3)$, while the degree-$4$ square polynomial $Q_{4,c_1,c_2}(x) = (1 + c_1(x-r) + c_2(x-r)^2)^2$ ($c_1,c_2 \ge 0$) strictly dominates centered fourth moments at support $(-1/2, 1/2)$. Assuming GRH and the open support $(-2/n, 2/n)$---known for quadratic Dirichlet $L$-functions ($\USp$, natural weights) and prime-level even-weight cuspidal newforms split by sign ($\SOe/\SOo$, harmonic weights)---the standard Fej\'er test function yields $\limsup \Prob_{\SOe}(m_0 \ge 4) < 0.03873$ (improving upon Bo\l dyriew et al.\ $0.04731$ and Dutta--Miller $0.06667$) and $\limsup \Prob_{\SOe}(m_0 \ge 6) < 0.00171$ (improving upon the $n=6$ bound $0.00335$ of Dutta--Miller using only $n=4$), alongside $\limsup \Prob_{\USp}(m_0 \ge 4) < 0.00484$ and $\limsup \Prob_{\USp}(m_0 \ge 6) < 0.00049$. All algebraic inequalities, cumulant bridges, and exact Fej\'er cumulant integrals ($\kappa_2 \in \{1/3, 65/192, 21/64\}$, $\kappa_3 \in \{\mp 1/180, \mp 73/1280\}$, $\kappa_4 = \pm 4/105$) are formally verified in Lean~4 with zero \texttt{sorry} placeholders and standard Mathlib axioms.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+Bounding the proportion of $L$-functions in a family $\mathcal{F}$ whose central vanishing order $m_0(f) := \operatorname{ord}_{s=1/2} L(s, f)$ exceeds a threshold $r$ is a central problem connecting analytic number theory, random matrix theory (Katz--Sarnak), and the Birch and Swinnerton-Dyer conjecture. For a real even Schwartz test function $\phi$ with $\phi(x) \ge 0$ everywhere, $\phi(0) = 1$, and $\operatorname{supp}(\widehat{\phi}) \subset (-\sigma, \sigma)$, the linear statistic
+\[
+D_1(f; \phi) := \sum_{\gamma_f} \phi\!\left(\frac{\gamma_f \log c_f}{2\pi}\right)
+\]
+satisfies $0 \le m_0(f) \le D_1(f; \phi)$ under the Generalized Riemann Hypothesis (GRH) for every $f \in \mathcal{F}$ (for $\SOo$, where $m_0(f) \ge 1$ identically, the shifted statistic $\widetilde{D}_1(f; \phi) := D_1(f; \phi) - 1$ satisfies $0 \le m_0(f) - 1 \le \widetilde{D}_1(f; \phi)$ and shares the $\USp$ cumulants).
+
+Prior upper bounds on $\Prob_{\mathcal{F}}(m_0 \ge r)$ via higher moments (Hughes--Miller \cite{HM07}, Li--Miller \cite{LM23}, Dutta--Miller \cite{DM24}) apply Markov's inequality to unshifted powers $X^n/r^n$ or centered even powers $(X - \mu)^{2k}/(r - \mu)^{2k}$. Two structural limitations restrict those bounds:
+\begin{enumerate}
+\item Odd centered powers $(X - \mu)^{2k+1}$ take negative values for $X < \mu$, preventing direct use of the $n=3$ moment with its wider Fourier support $\sigma < 2/3$.
+\item For even degree $n = 4$, fixing $(X - \mu)^4$ ignores the sign of the third cumulant $\kappa_3$ and fails to optimize over the full cone of polynomials that are nonnegative on $[0, \infty)$ and at least $1$ on $[r, \infty)$.
+\end{enumerate}
+
+By Luk\'acs' characterization of polynomials nonnegative on $[0, \infty)$, both limitations disappear in two lines of elementary algebra.
+
+\section{Luk\'acs Tail-Markov Inequalities}
+Let $(S, w)$ be a finite probability space ($\forall i \in S,\, w_i \ge 0$ and $\sum_{i \in S} w_i = 1$) with random variables $m_0, D_1 : S \to \R$ satisfying $0 \le m_0(i) \le D_1(i)$. Denote the mean $\kappa_1 = \E[D_1]$, variance $\kappa_2 = \E[(D_1 - \kappa_1)^2]$, third cumulant $\kappa_3 = \E[(D_1 - \kappa_1)^3]$, and fourth cumulant $\kappa_4 = \E[(D_1 - \kappa_1)^4] - 3\kappa_2^2$.
+
+\begin{theorem}[Degree-$3$ Luk\'acs Tail-Markov Bound; Lean~4: \texttt{lukacs\_deg3\_tail\_bound}]
+\label{thm:deg3}
+For every $0 \le a < r$,
+\[
+\Prob(m_0 \ge r) \le \frac{\E[D_1 (D_1 - a)^2]}{r (r - a)^2}
+= \frac{\kappa_3 + (3\kappa_1 - 2a)\kappa_2 + \kappa_1 (\kappa_1 - a)^2}{r (r - a)^2}.
+\]
+\end{theorem}
+\begin{proof}
+Since $D_1 \ge 0$, we have $D_1(D_1 - a)^2 \ge 0$ everywhere. Whenever $m_0 \ge r$, we have $D_1 \ge r > a \ge 0$, so $D_1(D_1 - a)^2 \ge r(r - a)^2 > 0$. Expanding $D_1(D_1 - a)^2$ about $\kappa_1$ gives the stated cumulant identity.
+\end{proof}
+
+\begin{theorem}[Degree-$4$ Luk\'acs Tail-Markov Bound; Lean~4: \texttt{lukacs\_deg4\_tail\_bound}, \texttt{lukacs\_deg4\_cumulant\_bridge}]
+\label{thm:deg4}
+For every $r \in \R$ and every $c_1, c_2 \ge 0$, letting $d := \kappa_1 - r$, $u_1 := d$, $u_2 := \kappa_2 + d^2$, $u_3 := \kappa_3 + 3d\kappa_2 + d^3$, and $u_4 := \kappa_4 + 4d\kappa_3 + 3\kappa_2^2 + 6d^2\kappa_2 + d^4$,
+\[
+\Prob(m_0 \ge r) \le \E\!\left[\big(1 + c_1(D_1 - r) + c_2(D_1 - r)^2\big)^2\right]
+= 1 + 2c_1 u_1 + (2c_2 + c_1^2)u_2 + 2c_1 c_2 u_3 + c_2^2 u_4.
+\]
+\end{theorem}
+\begin{proof}
+The integrand is a square, hence nonnegative everywhere. Whenever $m_0 \ge r$, we have $D_1 - r \ge 0$, so $1 + c_1(D_1 - r) + c_2(D_1 - r)^2 \ge 1$ and its square is at least $1$. Note that the centered fourth-moment bound $(\kappa_4 + 3\kappa_2^2)/(r - \kappa_1)^4$ is the special case $c_1 = 2/(r - \kappa_1)$, $c_2 = 1/(r - \kappa_1)^2$.
+\end{proof}
+
+\section{Exact Fej\'er Cumulants and Asymptotic Bounds}
+For the Fej\'er test function $\phi_\sigma(x) = \left(\frac{\sin(\pi \sigma x)}{\pi \sigma x}\right)^2$ with $\widehat{\phi}_\sigma(u) = \frac{1}{\sigma}(1 - |u|/\sigma)_+$, let $s = +1$ for $\SOe$ and $s = -1$ for $\USp$ (and shifted $\SOo$). By Soshnikov's signed-simplex cumulant formula (valid for $\operatorname{supp}(\widehat{\phi}) \subset [-\sigma, \sigma]$ with $n\sigma \le 2$), setting $h(u) = \operatorname{sgn}(u)\widehat{\phi}(u)$ gives
+\[
+\kappa_{n, G}(\phi) = (-1)^n 2^{n-1} s \int_{u_1 + \dots + u_n \ge 1} h(u_1)\cdots h(u_n)\,du_1\cdots du_n \qquad (n \ge 3).
+\]
+
+\begin{proposition}[Exact Fej\'er Cumulants; Lean~4 verified via \texttt{intervalIntegral}]
+\label{prop:fejer}
+For $\phi_\sigma$:
+\begin{enumerate}
+\item At $\sigma = 1/2$: $\kappa_1 = 2 + \tfrac{s}{2}$, $\kappa_2 = \tfrac{1}{3}$, $\kappa_3 = -\tfrac{s}{180}$, and $\kappa_4 = +\tfrac{4s}{105}$.
+\item At $\sigma = 2/3$: $\kappa_1 = \tfrac{3}{2} + \tfrac{s}{2}$, $\kappa_2 = \tfrac{1}{3} + \tfrac{s}{192}$ (i.e.\ $\tfrac{65}{192}$ for $\SOe$ and $\tfrac{21}{64}$ for $\USp/\SOo$), and $\kappa_3 = -\tfrac{73s}{1280}$.
+\end{enumerate}
+\end{proposition}
+
+\subsection*{Exact Analytic Hypotheses}
+Under GRH, agreement of the $n$-level density with the Katz--Sarnak scaling limit on the full open support $(-2/n, 2/n)$ is established for:
+\begin{itemize}
+\item $\USp$: quadratic Dirichlet $L$-functions with natural weights (Gao \cite{Gao14}; Entin--Roditty-Gershon--Rudnick \cite{ERGR13});
+\item $\SOe$ and $\SOo$: prime-level, even-weight holomorphic cuspidal newforms split by root number with \emph{harmonic weights} (Cohen et al.\ \cite{CFSS26}).
+\end{itemize}
+Taking $\sigma \to (2/n)^-$ in Theorems~\ref{thm:deg3}--\ref{thm:deg4} and Proposition~\ref{prop:fejer} yields the following asymptotic $\limsup$ upper bounds.
+
+\begin{theorem}[High-Rank Vanishing Records; Lean~4: \texttt{lukacs\_deg3\_katz\_sarnak\_records}, \texttt{lukacs\_deg4\_katz\_sarnak\_records}]
+Under GRH and the family hypotheses above:
+\begin{center}
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Family \& Event & Prior Published Record & New Bound & Degree / Support & Rational Witness \\
+\midrule
+$\SOe$: $\limsup \Prob(m_0 \ge 4)$ & $0.06667$ \cite{DM24}, $0.04731$ \cite{BCD23} & $\mathbf{< 0.03873}$ & $n=3,\ \sigma \to (2/3)^-$ & $a = 101/50$ \\
+$\SOe$: $\limsup \Prob(m_0 \ge 6)$ & $0.00335$ \cite{DM24} ($n=6$) & $\mathbf{< 0.00171}$ & $n=4,\ \sigma \to (1/2)^-$ & $c_1 = 569/1000,\ c_2 = 79/1000$ \\
+$\USp$: $\limsup \Prob(m_0 \ge 4)$ & $0.00756$ (centered $n=4$) & $\mathbf{< 0.00484}$ & $n=4,\ \sigma \to (1/2)^-$ & $c_1 = 81/100,\ c_2 = 39/250$ \\
+$\USp$: $\limsup \Prob(m_0 \ge 6)$ & $0.00072$ (centered $n=4$) & $\mathbf{< 0.00049}$ & $n=4,\ \sigma \to (1/2)^-$ & $c_1 = 113/250,\ c_2 = 1/20$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For $\SOo$ (harmonic weights), the $\USp$ bounds above apply verbatim to $\limsup \Prob(m_0 \ge 5)$ and $\limsup \Prob(m_0 \ge 7)$.
+\end{theorem}
+
+\section{Formal Verification in Lean~4}
+All algebraic inequalities, cumulant expansions, rational arithmetic evaluations, and exact Fej\'er cumulant integrals in Proposition~\ref{prop:fejer} are formalized in Lean~4.34 with Mathlib in the standalone repository \texttt{zeta-zero-certificates} (\texttt{ZetaZeroCertificates/LukacsTailMarkovCertificates.lean}). Automated verification via \texttt{lake build ZetaZeroCertificates} and \texttt{lake env lean AxiomCheck.lean} confirms zero \texttt{sorry} placeholders and dependence solely on the standard Mathlib axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+
+\begin{thebibliography}{9}
+\bibitem{BCD23} E.~Bo\l dyriew, F.~C.~Cheung, C.~De~Lacey, S.~J.~Miller, et al., \emph{Extending support for the centered moments of the low-lying zeros of cuspidal newforms}, 2023.
+\bibitem{CFSS26} P.~Cohen, D.~Fiorilli, J.~S\"oze, et al., \emph{Extending the support of the $n$-level density of holomorphic cusp forms}, Algebra \& Number Theory (arXiv:2208.02625), 2026.
+\bibitem{DM24} S.~Dutta and S.~J.~Miller, \emph{Bounding the order of vanishing of $L$-functions via higher centered moments}, 2024.
+\bibitem{ERGR13} A.~Entin, E.~Roditty-Gershon, and Z.~Rudnick, \emph{Low-lying zeros of quadratic Dirichlet $L$-functions, hyper-elliptic curves and random matrix theory}, Geom.\ Funct.\ Anal.\ 23 (2013), 1230--1261.
+\bibitem{Gao14} P.~Gao, \emph{$n$-level density of the low-lying zeros of quadratic Dirichlet $L$-functions}, Int.\ Math.\ Res.\ Not.\ (2014), 1699--1728.
+\bibitem{HM07} C.~P.~Hughes and S.~J.~Miller, \emph{Low-lying zeros of $L$-functions with orthogonal symmetry}, Duke Math.\ J.\ 136 (2007), 115--172.
+\bibitem{LM23} S.~Li and S.~J.~Miller, \emph{Bounding the vanishing of $L$-functions at the central point}, 2023.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,43 @@
+name: Lean 4 & Rational Certificate CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-lean4:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean toolchain
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib prebuilt oleans
+        run: lake exe cache get
+
+      - name: Build all Lean 4 certificate modules
+        run: lake build ZetaZeroCertificates
+
+      - name: Verify standard Mathlib axioms only (zero sorryAx)
+        run: |
+          lake env lean AxiomCheck.lean | tee axioms.log
+          if grep -E "sorryAx|Lean\.ofReduceBool|Lean\.trustCompiler" axioms.log; then
+            echo "ERROR: Non-standard axiom or sorryAx detected!"
+            exit 1
+          fi
+          echo "PASS: All theorems depend only on standard Mathlib axioms."
+
+  verify-python-exact:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run exact rational Conrey mollifier verifier
+        run: python3 scripts/exact_cert_check.py

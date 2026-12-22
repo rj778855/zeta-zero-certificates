@@ -1,0 +1,42 @@
+import ZetaZeroCertificates
+
+open ZetaZeroCertificates.ObstructionCertificates
+open ZetaZeroCertificates.BispectrumAndMollifierCertificates
+open ZetaZeroCertificates.KatzSarnakMonotoneCubic
+open ZetaZeroCertificates.LukacsTailMarkovCertificates
+
+-- Module 1: Pair-Correlation Obstructions, Energy Bound & Multi-Channel Floor
+#print axioms theorem1_obstruction_formula
+#print axioms theorem1_mt_refutes_c3
+#print axioms cInfty_ge_cLim
+#print axioms theorem2_L7_formula
+#print axioms theorem2_L7_fejer_sharp
+#print axioms theorem2_L7_perturbed_bound
+#print axioms lemma2_narrow_strip_implies_c3
+#print axioms theorem3_quantitative_energy_bound
+#print axioms theorem4_multi_channel_sos_floor
+
+-- Module 2: 3-Point Bispectrum Trace & Conrey Rational Mollifier Certificates
+#print axioms tr3_spectral_pinching
+#print axioms simple_count_from_cube_sum
+#print axioms theorem5_bispectrum_592_875
+#print axioms theorem6_conrey_simple_zeros_cert
+#print axioms theorem7_conrey_critical_zeros_cert
+
+-- Module 3: Monotone-Cubic Katz-Sarnak Bounds
+#print axioms monotone_cubic_markov_bound
+#print axioms katz_sarnak_SO_even_sigma_2_3
+#print axioms katz_sarnak_USp_SO_odd_sigma_2_3
+#print axioms katz_sarnak_HM07_sigma_half
+
+-- Module 4: Exact Fejer Cumulant Integrals & Lukacs Tail-Markov Records
+#print axioms fejer_half_k2_integral
+#print axioms fejer_two_thirds_k2_cross_integral
+#print axioms fejer_half_k3_integral
+#print axioms fejer_two_thirds_k3_simplex_integral
+#print axioms fejer_half_k4_simplex_integral
+#print axioms lukacs_deg3_tail_bound
+#print axioms lukacs_deg3_katz_sarnak_records
+#print axioms lukacs_deg4_tail_bound
+#print axioms lukacs_deg4_cumulant_bridge
+#print axioms lukacs_deg4_katz_sarnak_records

@@ -1,0 +1,19 @@
+name = "ZetaZeroCertificates"
+version = "1.0.0"
+keywords = ["math", "lean4", "number-theory", "riemann-zeta", "katz-sarnak"]
+defaultTargets = ["ZetaZeroCertificates"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.0-rc2"
+
+[[lean_lib]]
+name = "ZetaZeroCertificates"
+moreLeanArgs = ["-Dlinter.style.header=false"]
