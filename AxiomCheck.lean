@@ -7,6 +7,7 @@ open ZetaZeroCertificates.LukacsTailMarkovCertificates
 open ZetaZeroCertificates.LukacsDeg6Certificates
 open ZetaZeroCertificates.BinaryMitosisBramson
 open ZetaZeroCertificates.InhomogeneousPrimeMitosis
+open ZetaZeroCertificates.BinaryMitosisLowerTail
 
 -- Module 1: Pair-Correlation Obstructions, Energy Bound & Multi-Channel Floor
 #print axioms theorem1_obstruction_formula
@@ -62,3 +63,8 @@ open ZetaZeroCertificates.InhomogeneousPrimeMitosis
 #print axioms prime_cosine_bessel_subgaussian
 #print axioms prime_shell_mgf_le_gaussian
 #print axioms real_prime_shells_1_2_verify_envelope
+
+-- Module 8: Binary Mitosis BRW Explicit Non-Asymptotic Bramson Lower Tail & Two-Sided Front
+#print axioms binary_mitosis_bramson_lower_tail_diffusive
+#print axioms binary_mitosis_bramson_front_lower_bound
+#print axioms binary_mitosis_bramson_two_sided_front

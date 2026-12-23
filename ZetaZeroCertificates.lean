@@ -7,3 +7,4 @@ public import ZetaZeroCertificates.LukacsTailMarkovCertificates
 public import ZetaZeroCertificates.LukacsDeg6Certificates
 public import ZetaZeroCertificates.BinaryMitosisBramson
 public import ZetaZeroCertificates.InhomogeneousPrimeMitosis
+public import ZetaZeroCertificates.BinaryMitosisLowerTail
