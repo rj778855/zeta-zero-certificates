@@ -2,10 +2,10 @@
 
 [![Lean 4 & Rational Certificate CI](https://github.com/rj778855/zeta-zero-certificates/actions/workflows/ci.yml/badge.svg)](https://github.com/rj778855/zeta-zero-certificates/actions/workflows/ci.yml)
 
-Standalone **Lean 4.34 + Mathlib** formal certificates (`24` theorems + `9` exact `intervalIntegral` cumulant proofs across `8` modules, `44` audited declarations in `AxiomCheck.lean`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`) and independent C99 / exact-rational verifiers for:
+Standalone **Lean 4.34 + Mathlib** formal certificates (`26` theorems + `9` exact `intervalIntegral` cumulant proofs across `9` modules, `47` audited declarations in `AxiomCheck.lean`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`) and independent C99 / exact-rational verifiers for:
 
 1. **Lukács Tail-Markov High-Rank Vanishing Bounds for Katz–Sarnak $L$-Function Families (Degrees 3, 4 & 6)** — beating published GRH records of Bołdyriew et al. (2023) and Dutta–Miller (2024) by up to **3x**.
-2. **Complete Two-Sided Binary Mitosis & Inhomogeneous Prime-Shell BRW Bramson Theorems** — Lean 4 formalizations pinning the exact Bramson $-\frac{3}{4}\ln n$ logarithmic shift from **both above and below** for all $n \ge 1$ (upper tail $C = 200$, matching diffusive lower tail $c_1 y e^{-2y} e^{-y^2/(2\sigma_*^2(n-\sqrt{n}))}$, uniform front lower bound $c_0 = 1/200{,}000{,}000$), plus inhomogeneous prime-shell Mertens-envelope upper tails ($C = 600$ / $1000$) and an elementary calculus proof that every Steinhaus random prime shell $\sum_{p \in P}\frac{\cos\theta_p}{\sqrt{p}}$ has strictly sub-Gaussian MGF.
+2. **Complete Two-Sided Binary Mitosis & Inhomogeneous Prime-Shell BRW Bramson Theorems** — Lean 4 formalizations pinning the exact Bramson $-\frac{3}{4}\ln n$ logarithmic shift from **both above and below** for all $n \ge 1$ in both the homogeneous binary mitosis model (Theorems 19, 23–24b) and **any** inhomogeneous variance sequence in the real-prime Mertens shell envelope (Theorems 20, 25–26b), plus an elementary calculus proof that every Steinhaus random prime shell $\sum_{p \in P}\frac{\cos\theta_p}{\sqrt{p}}$ has strictly sub-Gaussian MGF (Theorems 21–22).
 3. **Exact Obstructions & Off-Line Energy Inequalities for Montgomery–Taylor / Lamzouri 2-Point Pair Correlation**.
 4. **3-Point Bispectrum PSD Trace ($\operatorname{Tr}(A^3)$) Simple-Zero Certificate (under RH / Rudnick–Sarnak)**.
 5. **Quadrature-Free Exact Rational Conrey (1989) & 128-Bit Quad-Precision Feng / PRZZ Mollifier Certificates**.
@@ -27,7 +27,7 @@ Using optimal nonnegative **Lukács tail polynomials**—$Q_{3,a}(x) = x(x - a)^
 
 ---
 
-## Binary Mitosis & Inhomogeneous Prime-Shell BRW (Theorems 19–24)
+## Binary Mitosis & Inhomogeneous Prime-Shell BRW (Theorems 19–26)
 
 1. **Complete Two-Sided Binary Mitosis Bramson Front (`BinaryMitosisBramson.lean` + `BinaryMitosisLowerTail.lean`, Theorems 19, 23, 24 & Corollary 24b):**
    For the exact binary mitosis Gaussian BRW upper-tail recursion ($\sigma_*^2 = \frac{1}{2}\ln 2$, the exact octave-band $1/f$ pink-noise binary-tree model of $\log|\zeta(1/2 + it)|$),
@@ -37,13 +37,16 @@ Using optimal nonnegative **Lukács tail polynomials**—$Q_{3,a}(x) = x(x - a)^
    - **Uniform front lower bound (Theorem 24):** $\forall n \ge 1,\; \forall y \le 0,\quad u_n(n\ln 2 - \frac{3}{4}\ln n + y) \ge \frac{1}{200{,}000{,}000}$.
    - **Matching diffusive right-tail lower bound (Theorem 23):** $\forall n \ge 16,\; \forall y \ge 1,\quad u_n(n\ln 2 - \frac{3}{4}\ln n + y) \ge \frac{1}{20{,}000{,}000}\,y\,e^{-2y}\,\exp\!\left(-\frac{y^2}{2\sigma_*^2(n - \sqrt{n})}\right)$.
 
-2. **Inhomogeneous Prime-Shell Mitosis BRW & Sub-Gaussian Euler Product (`ZetaZeroCertificates/InhomogeneousPrimeMitosis.lean`, Theorems 20–22):**
+2. **Complete Two-Sided Inhomogeneous Prime-Shell Mitosis BRW & Sub-Gaussian Euler Product (`InhomogeneousPrimeMitosis.lean` + `InhomogeneousPrimeLowerTail.lean`, Theorems 20–22 & 25–26b):**
    - **Theorem 20 & Corollary 20b (`inhomogeneous_prime_shell_bramson_upper_tail`, `inhomogeneous_prime_shell_bramson_standard_frame`):** For **any** inhomogeneous Gaussian step-variance sequence $\sigma^2 : \mathbb{N} \to \mathbb{R}$ inside the real-prime Mertens shell envelope $\frac{7}{10}\sigma_*^2 \le \sigma^2(k) \le \frac{7}{4}\sigma_*^2$ ($\forall k$) and $|\sum_{j < n}(\sigma^2(j) - \sigma_*^2)| \le \frac{1}{4}$ ($\forall n$), with cumulative variance $V_n = \sum_{j < n}\sigma^2(j)$ (capturing the Meissel–Mertens shift $+M/2$):
      $$\forall n \ge 1,\; \forall y \ge 0,\qquad u_n\!\left(\frac{n}{2}\ln 2 + V_n - \frac{3}{4}\ln n + y\right) \le 600\,(1 + y)\,e^{-2y},$$
      and $u_n(n\ln 2 - \frac{3}{4}\ln n + y) \le 1000\,(1 + y)\,e^{-2y}$.
+   - **Theorems 25, 26 & Corollary 26b (`inhomogeneous_prime_shell_bramson_two_sided_front`):** Matching non-asymptotic lower tail and uniform front lower bound for **any** variance sequence in the same real-prime Mertens envelope, proved via the exact zero-drift variance-clock gauge ($x = 2V_n + z$) and shifted-Gaussian subsolution:
+     - **Uniform front lower bound (Theorem 26):** $\forall n \ge 1,\; \forall y \le 0,\quad u_n\!\left(\frac{n}{2}\ln 2 + V_n - \frac{3}{4}\ln n + y\right) \ge \frac{1}{1{,}000{,}000{,}000}$.
+     - **Matching diffusive right-tail lower bound (Theorem 25):** $\forall n \ge 17,\; \forall y \ge 1,\quad u_n\!\left(\frac{n}{2}\ln 2 + V_n - \frac{3}{4}\ln n + y\right) \ge \frac{1}{100{,}000{,}000}\,y\,e^{-2y}\,\exp\!\left(-\frac{y^2}{2(V_n - \sqrt{\sigma_*^2 V_n})}\right)$.
    - **Theorem 21a & 21b (`prime_cosine_bessel_subgaussian`, `prime_shell_mgf_le_gaussian`):** Elementary first-principles calculus proof (zero Bessel axioms) that $\frac{1}{2\pi}\int_0^{2\pi} e^{x\cos\theta}\,d\theta \le e^{x^2/4}$ for all $x \in \mathbb{R}$, hence every finite Steinhaus prime shell $X_P = \sum_{p \in P} \frac{\cos\theta_p}{\sqrt{p}}$ has Laplace transform dominated by $\exp\!\left(\frac{\beta^2}{4}\sum_{p\in P}\frac{1}{p}\right)$.
-   - **Theorem 22 (`real_prime_shells_1_2_verify_envelope`):** Exact verification that the first two real dyadic prime shells $\mathcal{P}_1 = \{2, 3, 5, 7\}$ ($\sigma_1^2 = 247/420$) and $\mathcal{P}_2 = \{11, 13, \dots, 53\}$ satisfy Theorem 20's variance and Mertens deviation envelope.
-   - **Independent C99 Audits (`c99/prime_mitosis_audit.c`, `c99/prime_pink_noise_acoustic.c`, `c99/brw_subsol_audit.c`):** Numerically verify (i) true non-Gaussian prime-cosine convolutions for shells $k = 1, 2, 3$ (`-11.2%`, `-5.9%`, `-6.8%`), (ii) the deterministic prime $1/f$ pink-noise octave spectrum (`98.9%` of $\frac{1}{2}\ln 2$ per octave) and halving coherence time, and (iii) the shifted-Gaussian subsolution up to $\tau = 200{,}000$. *(Note: Lean 4 certifies the two-sided binary mitosis BRW, inhomogeneous prime-shell Gaussian BRWs, and exact Steinhaus prime-shell sub-Gaussian MGF domination; end-to-end Lean 4 formalization of non-Gaussian prime-cosine convolution and deterministic $\log|\zeta(1/2 + it)|$ remains open.)*
+   - **Theorem 22 (`real_prime_shells_1_2_verify_envelope`):** Exact verification that the first two real dyadic prime shells $\mathcal{P}_1 = \{2, 3, 5, 7\}$ ($\sigma_1^2 = 247/420$) and $\mathcal{P}_2 = \{11, 13, \dots, 53\}$ satisfy the Mertens variance and deviation envelope.
+   - **Independent C99 Audits & Riemann–Siegel Benchmark (`c99/prime_mitosis_audit.c`, `c99/prime_pink_noise_acoustic.c`, `c99/brw_subsol_audit.c`, `c99/inhomog_subsol_audit.c`, `c99/zeta_riemann_siegel_pink_noise.c`):** Numerically verify (i) true non-Gaussian prime-cosine convolutions for shells $k = 1, 2, 3$ (`-11.2%`, `-5.9%`, `-6.8%`), (ii) the deterministic prime $1/f$ pink-noise octave spectrum (`98.9%` of $\frac{1}{2}\ln 2$ per octave) and halving coherence width, (iii) both homogeneous and inhomogeneous shifted-Gaussian subsolutions up to $t = 200{,}000$, and (iv) direct Riemann–Siegel evaluation of real $\log|\zeta(1/2 + it)|$ across $4{,}000$ unit intervals up to $T = 10^8$, showing `r = 0.912–0.924` (linear primes) and `r = 0.947–0.958` (with prime-square harmonics) window-maxima correlation plus unit octave regression gain $\beta_k = 1.000 \pm 0.004$ across all five prime octaves. *(Note: Lean 4 certifies both two-sided Gaussian binary mitosis BRWs—homogeneous and inhomogeneous Mertens envelope—plus exact Steinhaus prime-shell sub-Gaussian MGF domination; end-to-end Lean 4 formalization of non-Gaussian prime-cosine convolution and deterministic $\log|\zeta(1/2 + it)|$ remains open.)*
 
 ---
 
@@ -53,6 +56,7 @@ Each Lean 4 module formally certifies the algebraic inequalities, spectral pinch
 
 | Lean 4 Module | Formally Certified in Lean 4 | Cited Analytic Input / Family Hypothesis |
 | :--- | :--- | :--- |
+| `ZetaZeroCertificates/InhomogeneousPrimeLowerTail.lean` | Self-contained end-to-end proofs of Theorems 25, 26 & Corollary 26b: variable-variance Gaussian semigroup lower bound via Fubini, exact zero-drift variance-clock shifted-Gaussian subsolution (`r ∈ [7/10, 7/4]`, `|Δ_n| ≤ 1/4`), uniform convex boundary integral (`≤ 0`, ratio `25/119 < 1/4`), global `+4%` nonlinear absorption, width-`1/4` rectangle base case at `n = 17`, and complete two-sided inhomogeneous Mertens Bramson front pinning. | **None (100% self-contained in Lean 4 + Mathlib).** Directly extends `InhomogeneousPrimeMitosis.uInhomog` to prove both the matching diffusive lower tail and uniform front lower bound for all $n \ge 1$. |
 | `ZetaZeroCertificates/BinaryMitosisLowerTail.lean` | Self-contained end-to-end proofs of Theorems 23, 24 & Corollary 24b: antitonicity and Gaussian-semigroup lower bound via Fubini, exact shifted-Gaussian & exponential-Gaussian convolutions, uniform negative-halfline boundary integral (`≤ 0` via sign-change at `t = -2`), global nonlinear absorption, width-`1/4` rectangle base case at `n = 16`, and complete two-sided Bramson front pinning. | **None (100% self-contained in Lean 4 + Mathlib).** Directly extends `BinaryMitosisBramson.uSeq` to prove both the matching diffusive lower tail and uniform front lower bound for all $n \ge 1$. |
 | `ZetaZeroCertificates/InhomogeneousPrimeMitosis.lean` | Self-contained end-to-end proofs of Theorems 20, 20b, 21a, 21b & 22: variable-variance tilted-frame identity, degree-10 polynomial inhomogeneous cubic discriminant, universal variable-step boundary deficit, elementary double-MVT prime-cosine sub-Gaussianity, arbitrary finite prime-shell MGF domination, and exact envelope check for real prime shells $\mathcal{P}_1, \mathcal{P}_2$. | **None (100% self-contained in Lean 4 + Mathlib).** Certifies inhomogeneous prime-shell Gaussian BRWs and exact Steinhaus prime-shell sub-Gaussian MGF bounds; non-Gaussian prime-cosine convolution for $k = 1..3$ is audited numerically in `c99/prime_mitosis_audit.c`. |
 | `ZetaZeroCertificates/BinaryMitosisBramson.lean` | Self-contained end-to-end proof of Theorem 19 (`binary_mitosis_bramson_upper_tail`): tilted-frame identity, closed-form Gaussian derivative convolution, zero-calculus cubic smooth step, time-independent boundary deficit via concavity, and monotone induction for all $n \ge 1, y \ge 0$. | **None (100% self-contained in Lean 4 + Mathlib).** Applies to the binary mitosis Gaussian BRW model ($\sigma^2 = \frac{1}{2}\ln 2$) of $\log|\zeta(1/2 + it)|$. |
@@ -74,17 +78,18 @@ lake build ZetaZeroCertificates
 lake env lean AxiomCheck.lean
 ```
 
-Every theorem in `AxiomCheck.lean` (`44` declarations) prints only `[propext, Classical.choice, Quot.sound]`, with zero `sorryAx` and zero custom axioms.
+Every theorem in `AxiomCheck.lean` (`47` declarations) prints only `[propext, Classical.choice, Quot.sound]`, with zero `sorryAx` and zero custom axioms.
 
 ---
 
 ## Repository Layout
 
-- `ZetaZeroCertificates/` — Standalone Lean 4.34 + Mathlib certificate library (`8` modules, `24` theorems, `9` exact cumulant integral proofs).
+- `ZetaZeroCertificates/` — Standalone Lean 4.34 + Mathlib certificate library (`9` modules, `26` theorems, `9` exact cumulant integral proofs).
 - `ZetaZeroCertificates.lean`, `AxiomCheck.lean`, `lakefile.toml`, `lean-toolchain`, `lake-manifest.json` — Standalone Lake 4 build and CI axiom audit.
 - `.github/workflows/ci.yml` — Automated GitHub Actions build + axiom check + exact Python check.
+- `paper/bramson_binary_mitosis_lean4.tex` — Draft arXiv LaTeX preprint on the complete non-asymptotic two-sided Lean 4 Bramson fronts (homogeneous and inhomogeneous Mertens envelope) and Riemann–Siegel $1/f$ pink-noise benchmark.
 - `paper/lukacs_katz_sarnak.tex` — Draft arXiv LaTeX preprint summarizing the Lukács Tail-Markov method (degrees 3, 4 & 6), literature comparison, and Lean 4 formalization.
-- `c99/` — Independent C99 + OpenMP evaluators, variational optimizers, 128-bit quad-precision Feng/PRZZ verifier (`feng_verify_quad.c`), background polynomial search daemon (`ks_zero_token_daemon.c`), and BRW / prime-shell / acoustic pink-noise audits (`brw_bramson_cert.c`, `prime_mitosis_audit.c`, `prime_pink_noise_acoustic.c`, `brw_subsol_audit.c`).
+- `c99/` — Independent C99 + OpenMP evaluators, variational optimizers, 128-bit quad-precision Feng/PRZZ verifier (`feng_verify_quad.c`), background polynomial search daemon (`ks_zero_token_daemon.c`), BRW / prime-shell subsolution audits (`brw_bramson_cert.c`, `prime_mitosis_audit.c`, `brw_subsol_audit.c`, `inhomog_subsol_audit.c`), and acoustic $1/f$ pink-noise / Riemann–Siegel benchmarks (`prime_pink_noise_acoustic.c`, `zeta_riemann_siegel_pink_noise.c`).
 - `scripts/exact_cert_check.py` — Exact `fractions.Fraction` symbolic verifier for $c(P, Q, R, 4/7) = A_0 + B_0 e^{2R}$ (agrees with 2D GL64 to $4.4 \times 10^{-16}$).
 - `scripts/monotone_cubic_audit.py` — Exact Richardson/rational audit of Katz–Sarnak Fejér cumulants.
 - `notes/proof_mt_star.md`, `notes/m3_rational_candidates.txt` — Detailed notes and 128-bit verified rational mollifier polynomials.
