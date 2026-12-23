@@ -4,6 +4,8 @@ open ZetaZeroCertificates.ObstructionCertificates
 open ZetaZeroCertificates.BispectrumAndMollifierCertificates
 open ZetaZeroCertificates.KatzSarnakMonotoneCubic
 open ZetaZeroCertificates.LukacsTailMarkovCertificates
+open ZetaZeroCertificates.LukacsDeg6Certificates
+open ZetaZeroCertificates.BinaryMitosisBramson
 
 -- Module 1: Pair-Correlation Obstructions, Energy Bound & Multi-Channel Floor
 #print axioms theorem1_obstruction_formula
@@ -29,7 +31,7 @@ open ZetaZeroCertificates.LukacsTailMarkovCertificates
 #print axioms katz_sarnak_USp_SO_odd_sigma_2_3
 #print axioms katz_sarnak_HM07_sigma_half
 
--- Module 4: Exact Fejer Cumulant Integrals & Lukacs Tail-Markov Records
+-- Module 4: Exact Fejer Cumulant Integrals & Lukacs Tail-Markov Records (Deg 3 & 4)
 #print axioms fejer_half_k2_integral
 #print axioms fejer_two_thirds_k2_cross_integral
 #print axioms fejer_half_k3_integral
@@ -40,3 +42,15 @@ open ZetaZeroCertificates.LukacsTailMarkovCertificates
 #print axioms lukacs_deg4_tail_bound
 #print axioms lukacs_deg4_cumulant_bridge
 #print axioms lukacs_deg4_katz_sarnak_records
+
+-- Module 5: Degree-6 Exact Fejer Cumulant Integrals & Lukacs Tail-Markov Records
+#print axioms fejer_third_k2_integral
+#print axioms fejer_third_k4_simplex_integral
+#print axioms fejer_third_k5_simplex_integral
+#print axioms fejer_third_k6_simplex_integral
+#print axioms lukacs_deg6_tail_bound
+#print axioms lukacs_deg6_cumulant_bridge
+#print axioms lukacs_deg6_katz_sarnak_records
+
+-- Module 6: Binary Mitosis BRW Explicit Non-Asymptotic Bramson Upper Tail
+#print axioms binary_mitosis_bramson_upper_tail
