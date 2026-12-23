@@ -29,21 +29,22 @@
 \newcommand{\Cov}{\mathrm{Cov}}
 \newcommand{\sigstar}{\sigma_*}
 
-\title[Two-Sided Bramson Fronts for Binary Mitosis BRW in Lean 4]{%
-  Complete Non-Asymptotic Two-Sided Bramson Fronts for Homogeneous and Inhomogeneous Binary Mitosis Branching Random Walks in Lean~4}
+\title[Bramson Fronts for Binary Mitosis \& Steinhaus Prime BRWs in Lean 4]{%
+  Complete Non-Asymptotic Two-Sided Bramson Fronts and Exact Non-Gaussian Steinhaus Prime-Cosine Upper Tails in Lean~4}
 
-\author{Zeta Zero Certificates Project}
+\author{Zeta Zero Certificates Contributors}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We present a complete, machine-verified, non-asymptotic proof in Lean~4 and Mathlib of two-sided Bramson logarithmic front bounds for both homogeneous and inhomogeneous discrete-time binary mitosis branching random walks (BRWs), motivated by the dyadic prime-octave decomposition of $\log|\zeta(\tfrac{1}{2}+it)|$ in the Fyodorov--Hiary--Keating (FHK) conjecture.
-For the homogeneous recursion $u_{n+1} = 1 - (1 - u_n * \phi_{\sigstar^2})^2$ with $\sigstar^2 = \tfrac{1}{2}\ln 2$ and $u_0 = \mathbf{1}_{(-\infty,0)}$, we verify explicit matching upper and lower bounds pinning the front at $m_n = n\ln 2 - \tfrac{3}{4}\ln n$ for all $n \ge 1$, together with a diffusive right-tail lower bound $c\,y\,e^{-2y}\exp(-y^2 / (2\sigstar^2(n-\sqrt{n})))$ for all $n \ge 16$ and $y \ge 1$.
-We then generalize both sides of the theorem to arbitrary inhomogeneous step-variance sequences $\{\sigma_k^2\}_{k \ge 0}$ satisfying a real-prime Mertens shell envelope $\tfrac{7}{10}\sigstar^2 \le \sigma_k^2 \le \tfrac{7}{4}\sigstar^2$ and $|\sum_{j<n}(\sigma_j^2 - \sigstar^2)| \le \tfrac{1}{4}$, proving complete two-sided front bounds around the Mertens-shifted position $\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n$ for all $n \ge 1$.
+We present a complete, machine-verified, non-asymptotic proof in Lean~4 and Mathlib of two-sided Bramson logarithmic front bounds for homogeneous and inhomogeneous discrete-time binary mitosis branching random walks (BRWs), together with an exact non-Gaussian Steinhaus prime-cosine upper tail, motivated by the dyadic prime-octave decomposition of $\log|\zeta(\tfrac{1}{2}+it)|$ in the Fyodorov--Hiary--Keating (FHK) conjecture.
+For the homogeneous Gaussian recursion $u_{n+1} = 1 - (1 - u_n * \phi_{\sigstar^2})^2$ with $\sigstar^2 = \tfrac{1}{2}\ln 2$ and $u_0 = \mathbf{1}_{(-\infty,0)}$, we verify explicit matching upper and lower bounds pinning the front at $m_n = n\ln 2 - \tfrac{3}{4}\ln n$ for all $n \ge 1$, together with a diffusive right-tail lower bound $c\,y\,e^{-2y}\exp(-y^2 / (2\sigstar^2(n-\sqrt{n})))$ for all $n \ge 16$ and $y \ge 1$.
+We generalize both sides of the theorem to arbitrary inhomogeneous step-variance sequences $\{\sigma_k^2\}_{k \ge 0}$ satisfying a real-prime Mertens shell envelope $\tfrac{7}{10}\sigstar^2 \le \sigma_k^2 \le \tfrac{7}{4}\sigstar^2$ and $|\sum_{j<n}(\sigma_j^2 - \sigstar^2)| \le \tfrac{1}{4}$, proving complete two-sided front bounds around $\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n$ for all $n \ge 1$.
+We then remove the Gaussian step approximation altogether for the upper tail: defining the true non-Gaussian Steinhaus prime-cosine binary mitosis recursion via iterated one-dimensional convolutions against $\cos(\theta_p)/\sqrt{p}$, we prove exact pointwise domination of single-prime Steinhaus convolution by Gaussian convolution on the tilted Gaussian-derivative kernel and establish the non-asymptotic Bramson upper tail $u_n^{\mathrm{prime}}(\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n + y) \le 80{,}000\,(1+y)\,e^{-2y}$ for all $n \ge 1$ and $y \ge 0$.
 
-Our lower-tail formalization introduces a shifted-Gaussian subsolution centered at $Y - 1$ inside an exact zero-drift variance-clock gauge $x = 2V_n + z$.
-The constant unit shift cancels the $O(1/(sY))$ barrier drift mismatch identically for all $t \ge 16$ and all step ratios $r = \sigma_k^2/\sigstar^2 \in [\tfrac{7}{10},\tfrac{7}{4}]$, while an additive convex term $\tfrac{1}{4}e^{-X}$ generates a uniform $+4\%$ surplus that absorbs the quadratic nonlinearity globally.
+Our lower-tail formalization introduces a shifted-Gaussian subsolution centered at $Y - 1$ inside an exact zero-drift variance-clock gauge $x = 2V_n + z$, canceling the $O(1/(sY))$ barrier drift mismatch identically while an additive convex term $\tfrac{1}{4}e^{-X}$ absorbs the quadratic nonlinearity globally.
+Our non-Gaussian Steinhaus formalization introduces a linearly-growing intermediate cap supersolution combined with hyperbolic Pad\'e inequalities and three shifted-Taylor polynomial certificates.
 All proofs use zero \texttt{sorry} placeholders, zero finite-step numerical lookup tables, and only the standard Lean~4 axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
 Complementing the formal theorems, we derive the acoustic $1/f$ pink-noise spectrum of prime frequencies and report a Riemann--Siegel numerical study across $4{,}000$ unit intervals up to $T = 10^8$, showing unit octave regression gain ($\beta_k = 1.000 \pm 0.004$) and $r = 0.953$--$0.958$ correlation between local maxima of $\log|\zeta(\tfrac{1}{2}+it)|$ and the truncated prime-octave wave.
 \end{abstract}
@@ -85,7 +86,7 @@ where $\phi_v(w) = (2\pi v)^{-1/2}\exp(-w^2/(2v))$ is the centered Gaussian dens
 Formalizing non-asymptotic Bramson lower tails in an interactive theorem prover is notoriously delicate: standard proofs rely on delicate ballot theorems, spine decompositions, or PDE comparison arguments with finite-time barrier tables.
 In this work, we eliminate ballot theorems, spine changes of measure, and finite-step numerical lookup tables altogether, obtaining short, self-contained, purely algebraic super- and subsolution proofs that verify cleanly in Lean~4.34 with Mathlib \cite{Mathlib20}.
 
-Our contributions are fourfold:
+Our contributions are fivefold:
 \begin{enumerate}
   \item \textbf{Complete two-sided Bramson front for homogeneous binary mitosis BRW (Modules 6 \& 8):}
         We formally prove explicit non-asymptotic upper bounds, uniform front lower bounds, and matching diffusive right-tail lower bounds pinning $m_n = n\ln 2 - \tfrac{3}{4}\ln n$ for every $n \ge 1$ (Theorems~\ref{thm:homog-upper}, \ref{thm:homog-lower-tail}, \ref{thm:homog-front}, and Corollary~\ref{cor:homog-two-sided}).
@@ -93,15 +94,17 @@ Our contributions are fourfold:
         Using an exact zero-drift variance-clock gauge $x = 2V_n + z$ with cumulative Mertens weight $e^{-2\Delta_n}$, we prove matching upper and lower Bramson bounds for \emph{any} inhomogeneous variance sequence $\{\sigma_k^2\}$ inside the real-prime Mertens envelope $\tfrac{7}{10}\sigstar^2 \le \sigma_k^2 \le \tfrac{7}{4}\sigstar^2$ and $|\Delta_n| \le \tfrac{1}{4}$ (Theorems~\ref{thm:inhomog-upper}, \ref{thm:inhomog-lower-tail}, \ref{thm:inhomog-front}, and Corollary~\ref{cor:inhomog-two-sided}).
   \item \textbf{Sub-Gaussian Euler-product shells from first principles (Module 7):}
         Without invoking Bessel function libraries, we prove via a double mean-value argument that every Steinhaus prime harmonic $\cos(\theta_p)/\sqrt{p}$ is strictly sub-Gaussian with variance $1/(2p)$, and certify that the first two real dyadic prime shells $P_1 = \{2,3,5,7\}$ and $P_2 = \{11,\dots,53\}$ lie strictly inside our Mertens envelope (Theorems~\ref{thm:subgaussian} and \ref{thm:real-shells}).
+  \item \textbf{Exact non-Gaussian Steinhaus prime-cosine Bramson upper tail (Module 10):}
+        Removing the Gaussian step approximation from the upper-tail recursion entirely, we prove exact pointwise domination of single-prime Steinhaus cosine convolution by Gaussian convolution on the tilted Gaussian-derivative kernel (Theorem~\ref{thm:steinhaus-single}) and establish the non-asymptotic $-\tfrac{3}{4}\ln n$ Bramson upper tail for the true non-Gaussian Steinhaus prime-cosine binary mitosis BRW across arbitrary finite prime shells in the Mertens envelope (Theorems~\ref{thm:steinhaus-upper} and \ref{thm:steinhaus-real-shells}).
   \item \textbf{Acoustic $1/f$ pink-noise bridge and Riemann--Siegel benchmark:}
         We explain how the Prime Number Theorem turns \eqref{eq:prime-wave} into exact $1/f$ pink noise ($S(\omega)\,d\omega = d\omega/(2\omega)$) and verify via OpenMP C99 Riemann--Siegel evaluations across $4{,}000$ unit windows up to $T = 10^8$ that real $\log|\zeta(\tfrac{1}{2}+it)|$ exhibits unit gain $\beta_k = 1.000 \pm 0.004$ in every prime octave and $r = 0.953$--$0.958$ window-maxima correlation with the prime-octave wave.
 \end{enumerate}
 
-\begin{remark}[Honest Scope and Open Bridges]
-All theorems stated in Sections~\ref{sec:gauge}--\ref{sec:main-theorems} are unconditionally verified in Lean~4 for the Gaussian binary mitosis recursions \eqref{eq:mitosis-rec} and for Steinhaus prime-shell Laplace transforms.
-Three genuinely deeper bridges separating these formalized theorems from a formal proof of the full FHK conjecture \eqref{eq:fhk} for deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ remain open:
+\begin{remark}[Honest Scope and Remaining Bridges]
+All theorems stated in Sections~\ref{sec:gauge}--\ref{sec:steinhaus} are unconditionally verified in Lean~4 for both Gaussian binary mitosis recursions \eqref{eq:mitosis-rec} (two-sided) and the exact non-Gaussian Steinhaus prime-cosine recursion (upper tail).
+Three deeper bridges separating these formalized theorems from a complete formal proof of the FHK conjecture \eqref{eq:fhk} for deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ remain open:
 \begin{enumerate}
-  \item replacing Gaussian shell convolutions $\phi_{\sigma_n^2}$ by exact bounded non-Gaussian Steinhaus prime-cosine convolutions inside the Lean~4 recursion;
+  \item proving the matching non-Gaussian Steinhaus prime-cosine \emph{lower} tail inside the Lean~4 recursion (closing the lower-tail counterpart to Module~10);
   \item coupling the dyadic tree hierarchy to overlapping frequency-band correlations of the randomized Euler product (Harper's model); and
   \item passing from randomized prime phases to deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ on $[T, 2T]$.
 \end{enumerate}
@@ -378,9 +381,87 @@ Module & File & Main Theorems & Verified Scope \\
 7 & \texttt{InhomogeneousPrimeMitosis.lean} & Thms.~20--22 & Mertens upper tail + Steinhaus sub-Gaussianity + $P_1, P_2$ \\
 8 & \texttt{BinaryMitosisLowerTail.lean} & Thms.~23--24b & Homogeneous lower tail + two-sided Bramson front \\
 9 & \texttt{InhomogeneousPrimeLowerTail.lean} & Thms.~25--26b & Mertens inhomogeneous lower tail + two-sided front \\
+10 & \texttt{SteinhausPrimeMitosis.lean} & Thms.~27--29 & Exact non-Gaussian Steinhaus prime-cosine upper tail + $P_1, P_2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{Exact Non-Gaussian Steinhaus Prime-Cosine Upper Tail}\label{sec:steinhaus}
+
+Module~10 (\texttt{SteinhausPrimeMitosis.lean}) removes the Gaussian step approximation from the upper-tail recursion entirely, working directly with the exact bounded non-Gaussian Steinhaus prime-cosine increment $\sum_{p \in P} \cos(\theta_p)/\sqrt{p}$ with independent uniform phases $\theta_p \sim \mathrm{Unif}([0,2\pi])$.
+
+\subsection{Iterated One-Dimensional Steinhaus Shell Recursion}
+To avoid high-dimensional product measures in Lean~4 while preserving the exact joint law of independent prime phases, we define the single-prime cosine convolution and finite-shell convolution recursively on finite lists $P = [p_1, \dots, p_m]$ of integers $p_j \ge 2$:
+\begin{align*}
+  (\mathcal{C}_p u)(x) &:= \frac{1}{2\pi}\int_0^{2\pi} u\!\left(x - \frac{\cos\theta}{\sqrt{p}}\right) d\theta, \\
+  \mathcal{S}_{[\,]}(u) &:= u, \qquad \mathcal{S}_{p::P}(u) := \mathcal{C}_p\bigl(\mathcal{S}_P(u)\bigr),
+\end{align*}
+with exact shell variance $\sigma^2(P) := \sum_{p \in P} \tfrac{1}{2p}$.
+Given any sequence of finite prime shells $\{P_k\}_{k \ge 0}$, the exact non-Gaussian Steinhaus binary mitosis BRW survival probability $u_n^{\mathrm{prime}}$ satisfies
+\begin{equation}\label{eq:steinhaus-rec}
+  u_0^{\mathrm{prime}}(x) = \mathbf{1}_{(-\infty,0)}(x), \qquad
+  u_{n+1}^{\mathrm{prime}}(x) = 1 - \bigl(1 - \mathcal{S}_{P_n}(u_n^{\mathrm{prime}})(x)\bigr)^2,
+\end{equation}
+with cumulative variance $V_n^{\mathrm{prime}} := \sum_{j=0}^{n-1} \sigma^2(P_j)$ and Mertens deviation $\Delta_n^{\mathrm{prime}} := V_n^{\mathrm{prime}} - n\sigstar^2$.
+
+\subsection{Pointwise Single-Prime Domination on the Tilted Gaussian-Derivative Kernel}
+A direct pointwise comparison $\mathcal{C}_p[w] \le w * \phi_{1/(2p)}$ fails for general tilted Gaussians at negative coordinates and near hard-capped kinks.
+However, on the positive tail $x + c \ge \tfrac{9}{2}$ and variance regime $v \ge \tfrac{19}{2}$, the single-prime Steinhaus convolution is \emph{strictly} dominated by the matching Gaussian convolution of variance $1/(2p)$ on the exact tilted Gaussian-derivative kernel $w_{v,c}(y) = e^{-2y}(y+c)\exp(-(y+c)^2/(2v))$.
+
+\begin{theorem}[Exact Single-Prime Steinhaus Domination; \texttt{steinhaus\_single\_prime\_gauss\_deriv\_le}]\label{thm:steinhaus-single}
+For every integer $p \ge 2$, every $v \ge \tfrac{19}{2}$, and all $c, x \in \R$ satisfying $x + c \ge \tfrac{9}{2}$,
+\[
+  \mathcal{C}_p\bigl[w_{v,c}\bigr](x) \;\le\; \bigl(w_{v,c} * \phi_{1/(2p)}\bigr)(x).
+\]
+\end{theorem}
+
+\begin{proof}[Proof structure]
+Setting $X = x + c \ge \tfrac{9}{2}$, $r = p^{-1/2} \le 2^{-1/2}$, $a = 1/(2v) \le \tfrac{1}{19}$, and $\lambda = 2 + X/v$, symmetrizing $\theta$ with $\theta + \pi$ factors out $e^{-2x - X^2/(2v)}$ and reduces the integrand to the even profile
+\[
+  E(z) := e^{-a z^2}\bigl(X\cosh(\lambda z) - z\sinh(\lambda z)\bigr), \qquad z = r\cos\theta.
+\]
+The proof proceeds in two purely algebraic stages:
+\begin{enumerate}
+  \item \textbf{Lemma~A (3-point convexity in $\cos^2\theta$):}
+        We show $(E'(z)/z)' \ge 0$ on $(0, r]$ using the Pad\'e $[3/2]$ inequality $(15 + 6u^2)\sinh u \le u(15 + u^2)\cosh u$ for $u = \lambda z \le 2$ and $\sinh u \le \cosh u$ for $u \ge 2$.
+        A double mean-value theorem gives $E(r\cos\theta) \le E(0) + \cos^2(\theta)(E(r) - E(0))$, whose average over $[0,2\pi]$ equals $\tfrac{1}{2}(E(0) + E(r))$.
+  \item \textbf{Lemma~B (3-point average $\le$ Gaussian RHS):}
+        Writing the exact Gaussian convolution RHS (after factoring $e^{-2x-X^2/(2v)}$) as $R(z) = (1 + az^2)^{-3/2}(X - z^2)\exp(\lambda^2 z^2/(4(1+az^2)))$, we prove $Q(z) = (X + E(z))/(2R(z))$ is antitone on $[0, r]$ using the half-angle Pad\'e bound $(120+12t^2)\sinh t \le t(60+t^2)(1+\cosh t)$ for $t = \lambda z \le 4$, three exact shifted-Taylor polynomials with positive coefficients on $\lambda \in [2, \tfrac{5}{2}]$, $[\tfrac{5}{2}, 4]$, and $[4, \infty)$, and $\sinh t \le \cosh t$ for $t \ge 4$.
+        Since $Q(0) = 1$, we obtain $\tfrac{1}{2}(E(0) + E(r)) \le R(r)$.
+\end{enumerate}
+\end{proof}
+
+\subsection{Linearly-Growing Cap Supersolution and Main Non-Gaussian Bramson Theorem}
+To iterate Theorem~\ref{thm:steinhaus-single} prime by prime across an arbitrary shell $P_n$ without encountering boundary-cap kinks, we introduce a linearly-growing intermediate cap supersolution on the variance clock $\tau_n = 16 + V_n^{\mathrm{prime}}/\sigstar^2$ (so $s_P(\tau) = \tau + 3\sqrt{\tau} \ge 28$ and $v_P(\tau) = \sigstar^2 s_P(\tau) > \tfrac{19}{2}$ globally):
+\[
+  W_{\mathrm{lin}}(\tau, \Delta, \kappa, z) :=
+  \begin{cases}
+    \kappa, & z + b_P(\tau) + \tfrac{1}{2} \le \tfrac{1}{20}, \\
+    \min\!\bigl(\kappa,\; e^{-2\Delta - 2z}\,\phi_P(\tau, z)\bigr), & z + b_P(\tau) + \tfrac{1}{2} > \tfrac{1}{20},
+  \end{cases}
+\]
+with $b_P(\tau) = \tfrac{3}{4}\ln s_P(\tau)$ and $\phi_P(\tau, z) = 80{,}000\,s_P(\tau)^{-3/2} e^{-6/\sqrt{\tau}} x \exp(-x^2/(2v_P(\tau)))$ ($x = z + b_P(\tau) + \tfrac{1}{2}$).
+For every $\kappa \le 4$ and $x \in [\tfrac{1}{20}, \tfrac{9}{2}]$, the smooth profile dominates the cap ($\ge 1.43\kappa$), so $W_{\mathrm{lin}} = \kappa$ holds automatically up to $x_1 = \tfrac{9}{2}$.
+Conversely, when $x_1 > \tfrac{9}{2}$, every angle $\theta \in [0, 2\pi]$ maps into $x_0 > \tfrac{9}{2} - \tfrac{1}{10} - 1 > \tfrac{1}{20}$ (strictly outside the cap) while $x_{\mathrm{eval}} + c = x_1 + (\tfrac{1}{p} - \delta) > \tfrac{9}{2}$, activating Theorem~\ref{thm:steinhaus-single} and our smooth Gaussian step identically.
+Iterating across $P_n$ multiplies $\kappa$ from $1$ up to $e^{2\sigma^2(P_n)} \le e^{\frac{7}{2}\sigstar^2} < 4$, after which the nonlinear mitosis cap $\min(1, 2\,\mathcal{S}_{P_n})$ resets $\kappa$ back to $1$ once per shell.
+
+\begin{theorem}[Exact Non-Gaussian Steinhaus Bramson Upper Tail; \texttt{steinhaus\_prime\_shell\_bramson\_upper\_tail}]\label{thm:steinhaus-upper}
+Let $\{P_k\}_{k \ge 0}$ be any sequence of finite lists of integers $p \ge 2$ satisfying $\sigma^2(P_k) \le \tfrac{7}{4}\sigstar^2$ and $|\Delta_k^{\mathrm{prime}}| \le \tfrac{1}{4}$ for all $k \ge 0$.
+Then for every $n \ge 1$ and every $y \ge 0$,
+\[
+  u_n^{\mathrm{prime}}\!\left(\frac{n}{2}\ln 2 + V_n^{\mathrm{prime}} - \frac{3}{4}\ln n + y\right)
+  \;\le\; 80{,}000\,(1 + y)\,e^{-2y},
+\]
+and in the standard frame (\texttt{steinhaus\_prime\_shell\_bramson\_standard\_frame}),
+\[
+  u_n^{\mathrm{prime}}\!\left(n\ln 2 - \frac{3}{4}\ln n + y\right)
+  \;\le\; 140{,}000\,(1 + y)\,e^{-2y}.
+\]
+\end{theorem}
+
+\begin{theorem}[Real Steinhaus Prime Shells $P_1, P_2$; \texttt{real\_steinhaus\_shells\_1\_2\_verify\_envelope}]\label{thm:steinhaus-real-shells}
+The actual prime lists $P_1 = [2,3,5,7]$ and $P_2 = [11,13,17,19,23,29,31,37,41,43,47,53]$ satisfy every hypothesis of Theorem~\ref{thm:steinhaus-upper} (all elements $\ge 2$, $\sigma^2(P_1) = \tfrac{247}{420} \le \tfrac{7}{4}\sigstar^2$, $\sigma^2(P_2) \le \tfrac{7}{4}\sigstar^2$, and $|\Delta_1^{\mathrm{prime}}|, |\Delta_2^{\mathrm{prime}}| \le \tfrac{1}{4}$).
+\end{theorem}
 
 \section{Acoustic $1/f$ Pink-Noise Spectrum and Riemann--Siegel Benchmark}\label{sec:acoustic}
 
@@ -448,16 +529,17 @@ $[6.0, 9.9)$ & 2,174 & 0.24112 & 0.24122 & 1.0004 & 0.3385 \\
 \section{Formal Verification and Reproducibility}\label{sec:repro}
 
 All Lean~4 modules, axiom audits, and standalone C99 verification programs are publicly available at \url{https://github.com/rj778855/zeta-zero-certificates}.
-To reproduce the complete formal verification (Lean~4.34 with Mathlib, $9$ modules, $26$ theorems, $47$ declarations):
+To reproduce the complete formal verification (Lean~4.34 with Mathlib, $10$ modules, $29$ theorems, $51$ declarations):
 \begin{verbatim}
   lake build ZetaZeroCertificates
   lake env lean AxiomCheck.lean
 \end{verbatim}
 Every theorem in \texttt{AxiomCheck.lean} depends exclusively on \texttt{[propext, Classical.choice, Quot.sound]}.
-To reproduce the numerical subsolution checks and acoustic Riemann--Siegel benchmarks:
+To reproduce the numerical subsolution checks, Module~10 non-Gaussian Steinhaus audit, and acoustic Riemann--Siegel benchmarks:
 \begin{verbatim}
   gcc -O3 -std=c99 -Wall -Wextra c99/brw_subsol_audit.c -o brw_subsol_audit -lm
   gcc -O3 -std=c99 -Wall -Wextra c99/inhomog_subsol_audit.c -o inhomog_audit -lm
+  gcc -O3 -std=c99 -Wall -Wextra c99/steinhaus_mod10_audit.c -o steinhaus_audit -lm
   gcc -O3 -std=c99 -Wall -Wextra -fopenmp c99/zeta_riemann_siegel_pink_noise.c \
       -o zeta_rs_pink -lm
 \end{verbatim}

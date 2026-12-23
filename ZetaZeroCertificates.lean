@@ -9,3 +9,4 @@ public import ZetaZeroCertificates.BinaryMitosisBramson
 public import ZetaZeroCertificates.InhomogeneousPrimeMitosis
 public import ZetaZeroCertificates.BinaryMitosisLowerTail
 public import ZetaZeroCertificates.InhomogeneousPrimeLowerTail
+public import ZetaZeroCertificates.SteinhausPrimeMitosis

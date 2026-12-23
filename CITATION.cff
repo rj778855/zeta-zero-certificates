@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use these Lean 4 certificates or numerical verifiers, please cite this repository."
 type: software
-title: "Zeta Zero Certificates: Lean 4 Verified Pair-Correlation Obstructions, 3-Point Bispectrum, and Lukacs Tail-Markov Bounds for L-Functions"
-version: 1.0.0
-date-released: 2026-12-21
+title: "Zeta Zero Certificates: Lean 4 Verified L-Function Zero Bounds, Two-Sided Bramson BRW Fronts, and Exact Non-Gaussian Steinhaus Prime-Cosine Tails"
+version: 1.5.0
+date-released: 2026-12-23
 license: MIT
 authors:
   - name: "Zeta Zero Certificates Contributors"
@@ -14,4 +14,6 @@ keywords:
   - Katz-Sarnak low-lying zeros
   - pair correlation
   - Lukacs polynomials
+  - Bramson logarithmic shift
+  - branching random walk
   - formal verification

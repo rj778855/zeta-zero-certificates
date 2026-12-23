@@ -9,6 +9,7 @@ open ZetaZeroCertificates.BinaryMitosisBramson
 open ZetaZeroCertificates.InhomogeneousPrimeMitosis
 open ZetaZeroCertificates.BinaryMitosisLowerTail
 open ZetaZeroCertificates.InhomogeneousPrimeLowerTail
+open ZetaZeroCertificates.SteinhausPrimeMitosis
 
 -- Module 1: Pair-Correlation Obstructions, Energy Bound & Multi-Channel Floor
 #print axioms theorem1_obstruction_formula
@@ -74,3 +75,9 @@ open ZetaZeroCertificates.InhomogeneousPrimeLowerTail
 #print axioms inhomogeneous_prime_shell_bramson_lower_tail_diffusive
 #print axioms inhomogeneous_prime_shell_bramson_front_lower_bound
 #print axioms inhomogeneous_prime_shell_bramson_two_sided_front
+
+-- Module 10: Exact Non-Gaussian Steinhaus Prime-Cosine Mitosis BRW Upper Tail
+#print axioms steinhaus_single_prime_gauss_deriv_le
+#print axioms steinhaus_prime_shell_bramson_upper_tail
+#print axioms steinhaus_prime_shell_bramson_standard_frame
+#print axioms real_steinhaus_shells_1_2_verify_envelope
