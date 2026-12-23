@@ -1,6 +1,6 @@
 # Zeta Zero Certificates
 
-[![Lean 4 & Rational Certificate CI](https://github.com/OWNER/zeta-zero-certificates/actions/workflows/ci.yml/badge.svg)](https://github.com/OWNER/zeta-zero-certificates/actions/workflows/ci.yml)
+[![Lean 4 & Rational Certificate CI](https://github.com/rj778855/zeta-zero-certificates/actions/workflows/ci.yml/badge.svg)](https://github.com/rj778855/zeta-zero-certificates/actions/workflows/ci.yml)
 
 Standalone **Lean 4.34 + Mathlib** formal certificates (`22` theorems + `9` exact `intervalIntegral` cumulant proofs across `7` modules, `41` audited declarations in `AxiomCheck.lean`, zero `sorry`, standard axioms `[propext, Classical.choice, Quot.sound]`) and independent C99 / exact-rational verifiers for:
 
