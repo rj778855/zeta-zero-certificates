@@ -11,6 +11,7 @@ open ZetaZeroCertificates.BinaryMitosisLowerTail
 open ZetaZeroCertificates.InhomogeneousPrimeLowerTail
 open ZetaZeroCertificates.SteinhausPrimeMitosis
 open ZetaZeroCertificates.SteinhausPrimeLowerTail
+open ZetaZeroCertificates.Paper1Tables
 
 -- Module 1: Pair-Correlation Obstructions, Energy Bound & Multi-Channel Floor
 #print axioms theorem1_obstruction_formula
@@ -85,3 +86,20 @@ open ZetaZeroCertificates.SteinhausPrimeLowerTail
 
 -- Module 11: Exact Non-Gaussian Steinhaus Single-Prime Lower Comparison (Theorem 30)
 #print axioms steinhaus_single_prime_subsol_ge
+
+-- Module 12: Certified Katz-Sarnak Vanishing-Order Tables (optimal product-of-squares certificates)
+#print axioms tail_bound
+#print axioms bound_SOeven_r10
+#print axioms bound_SOeven_r2
+#print axioms bound_SOeven_r4
+#print axioms bound_SOeven_r6
+#print axioms bound_SOeven_r8
+#print axioms bound_SOodd_r3
+#print axioms bound_SOodd_r5
+#print axioms bound_SOodd_r7
+#print axioms bound_SOodd_r9
+#print axioms bound_USp_r10
+#print axioms bound_USp_r2
+#print axioms bound_USp_r4
+#print axioms bound_USp_r6
+#print axioms bound_USp_r8
