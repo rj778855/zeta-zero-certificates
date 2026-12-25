@@ -13,6 +13,7 @@ open ZetaZeroCertificates.SteinhausPrimeMitosis
 open ZetaZeroCertificates.SteinhausPrimeLowerTail
 open ZetaZeroCertificates.SteinhausPrimeLowerTailFull
 open ZetaZeroCertificates.Paper1Tables
+open ZetaZeroCertificates.OverlappingBandCovariance
 
 -- Module 1: Pair-Correlation Obstructions, Energy Bound & Multi-Channel Floor
 #print axioms theorem1_obstruction_formula
@@ -108,3 +109,11 @@ open ZetaZeroCertificates.Paper1Tables
 #print axioms bound_USp_r4
 #print axioms bound_USp_r6
 #print axioms bound_USp_r8
+
+-- Module 13: Overlapping Prime-Band Covariance & Dyadic Tree Comparison (Bridge 2, Theorems 34-36)
+#print axioms steinhaus_prime_cov_exact
+#print axioms steinhaus_cross_prime_cov_zero
+#print axioms low_freq_shell_tree_defect_le
+#print axioms cum_low_freq_defect_le
+#print axioms high_freq_pink_cov_decay
+#print axioms cum_high_freq_pink_cov_le

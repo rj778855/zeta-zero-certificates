@@ -384,6 +384,7 @@ Module & File & Main Theorems & Verified Scope \\
 10 & \texttt{SteinhausPrimeMitosis.lean} & Thms.~27--29 & Exact non-Gaussian Steinhaus prime-cosine upper tail + $P_1, P_2$ \\
 11a & \texttt{SteinhausPrimeLowerTail.lean} & Thm.~30 & Bessel/Riccati engine + single-prime Steinhaus lower comparison \\
 11b & \texttt{SteinhausPrimeLowerTailFull.lean} & Thms.~31--33 & Complete two-sided non-Gaussian Steinhaus front + $P_1, P_2$ quartic \\
+13 & \texttt{OverlappingBandCovariance.lean} & Thms.~34--36 & Exact Steinhaus covariance, low-freq defect, high-freq $1/f$ decay \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -511,6 +512,23 @@ Under the hypotheses of Theorem~\ref{thm:steinhaus-lower-tail}, Theorems~\ref{th
 The real dyadic prime shells $P_1 = [2,3,5,7]$ and $P_2 = [11,13,\dots,53]$ satisfy $\sum_{p \in P_1} p^{-2} + \sum_{p \in P_2} p^{-2} \le \tfrac{1}{2}$.
 \end{theorem}
 
+\subsection{Overlapping Prime-Band Covariance vs.\ Dyadic Tree (Module~13)}
+As a first formal step toward coupling the disjoint dyadic binary tree to Harper's continuous overlapping-band Steinhaus Euler product, Module~13 (\texttt{OverlappingBandCovariance.lean}, Theorems~34--36) formalizes three exact non-asymptotic covariance identities and bounds:
+\begin{enumerate}
+  \item \textbf{Exact Steinhaus covariance and cross-prime orthogonality (\texttt{steinhaus\_prime\_cov\_exact}, \texttt{steinhaus\_cross\_prime\_cov\_zero}):}
+        For every integer $p \ge 2$ and all $t_1, t_2 \in \R$,
+        \[
+          \frac{1}{2\pi}\int_0^{2\pi} \frac{\cos(\theta + t_1\ln p)}{\sqrt{p}}\frac{\cos(\theta + t_2\ln p)}{\sqrt{p}}\,d\theta
+          = \frac{\cos((t_1 - t_2)\ln p)}{2p},
+        \]
+        while distinct Steinhaus primes have identically zero cross-covariance.
+  \item \textbf{Uniform low-frequency tree-vs-wave defect (\texttt{low\_freq\_shell\_tree\_defect\_le}, \texttt{cum\_low\_freq\_defect\_le}):}
+        For any finite prime shell $P_k$ with $\ln p \le 2^k$ and $\sigma^2(P_k) \le \sigma_{\max}^2$, the low-frequency covariance defect satisfies $0 \le \sigma^2(P_k) - C_k(h) \le \tfrac{1}{2}(h \cdot 2^k)^2 \sigma^2(P_k)$, summing geometrically over all $k < m$ to $\le \tfrac{1}{6} h^2 \cdot 4^m \sigma_{\max}^2$.
+  \item \textbf{Uniform high-frequency $1/f$ pink-noise decay (\texttt{high\_freq\_pink\_cov\_decay}, \texttt{cum\_high\_freq\_pink\_cov\_le}):}
+        Integration by parts yields the exact decay bound $|\int_a^b \cos(h\omega)/(2\omega)\,d\omega| \le 1/(ha)$ for all $0 < a \le b, h > 0$, summing geometrically over all $N$ high-frequency dyadic octaves $[2^{m+j}, 2^{m+j+1}]$ to $\le 2/(h \cdot 2^m)$ independently of depth $N$.
+\end{enumerate}
+Numerically across $93{,}117$ primes ($P_{\max} = 1{,}202{,}604$, four dyadic shells), the maximum two-point covariance defect between Harper's continuous wave and the dyadic tree across dyadic lags $h = 2^{-1},\dots,2^{-8}$ is $0.285342$, well below the proved uniform envelope, and $20{,}000$-trial Monte Carlo $q_{99}$ maxima agree to $0.003$ at depth $K = 2$ ($2.4075$ vs.\ $2.4046$) and $0.06$ at $K = 3$ ($3.0832$ vs.\ $3.1446$).
+
 \section{Acoustic $1/f$ Pink-Noise Spectrum and Riemann--Siegel Benchmark}\label{sec:acoustic}
 
 To test how closely the binary mitosis octave hierarchy mirrors the true deterministic zeta function $\log|\zeta(\tfrac{1}{2}+it)|$, we observe a direct acoustic identity.
@@ -599,10 +617,13 @@ $10^{14}$ & 30 & 1.6767 & 1.3645 & 1.7202 & $+0.3122$ & $-0.0435$ & 3.9316 & 3.9
 \end{tabular}
 \end{table}
 
+To reach extreme right-tail quantiles ($q_{99.9}, q_{99.99}$) efficiently at high $T$, we also implemented a $10$th-order Taylor-binned Odlyzko--Sch\"onhage radix-2 FFT Riemann--Siegel evaluator ($4\times$ oversampled, $N_{\mathrm{FFT}} = 16{,}384$, $128$-bit \texttt{long double} phase reduction), self-verified against direct Riemann--Siegel to $\max|Z_{\mathrm{FFT}} - Z_{\mathrm{dir}}| = 1.40 \times 10^{-11}$.
+At $T = 10^{12}$ ($25{,}600$ unit windows evaluated in $30.9\text{ s}$), it yields $\mathrm{med} = 1.5771$, $q_{99} = 3.7438$, $q_{99.9} = 4.3733$, $q_{99.99} = 4.8249$, and $\max = 5.0967$.
+
 \section{Formal Verification and Reproducibility}\label{sec:repro}
 
 All Lean~4 modules, axiom audits, and standalone C99 verification programs are publicly available at \url{https://github.com/rj778855/zeta-zero-certificates}.
-To reproduce the complete formal verification (Lean~4.34 with Mathlib, $12$ modules / $13$ source files, $71$ audited declarations in \texttt{AxiomCheck.lean}):
+To reproduce the complete formal verification (Lean~4.34 with Mathlib, $13$ modules / $14$ source files, $77$ audited declarations in \texttt{AxiomCheck.lean}):
 \begin{verbatim}
   lake build ZetaZeroCertificates
   lake env lean AxiomCheck.lean

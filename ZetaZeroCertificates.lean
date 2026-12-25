@@ -13,3 +13,4 @@ public import ZetaZeroCertificates.SteinhausPrimeMitosis
 public import ZetaZeroCertificates.SteinhausPrimeLowerTail
 public import ZetaZeroCertificates.SteinhausPrimeLowerTailFull
 public import ZetaZeroCertificates.Paper1Tables
+public import ZetaZeroCertificates.OverlappingBandCovariance

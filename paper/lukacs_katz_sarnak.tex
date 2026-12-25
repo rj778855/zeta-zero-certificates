@@ -155,7 +155,7 @@ $\USp$: $\limsup \Prob(m_0 \ge 10)$ & --- & $< 9.680 \times 10^{-8}$ & $n=8,\ \s
 \bottomrule
 \end{tabular}
 \end{center}
-{\footnotesize $^\dagger$Recomputed from the centered-moment formula of \cite{DM24} at their stated support; the printed values $0.0033465$ and $0.00057921$ do not match it. $^\ddagger$One-level rows: these are $1$-level density bounds and may be matched or improved by existing $1$-level extremal results; we list them for completeness only. As a sanity check, the same method gives $\limsup \Prob_{\SOe}(m_0 \ge 2) < 0.4324$, consistent with the known $1$-level optimum $\approx 0.4323$. The exact test functions $(b_1, b_2, b_3)$, cumulants, moments and roots for every row are in the repository; reshaping $\phi$ changes the Fej\'er values by at most $8\%$, and by under $2\%$ for $n \ge 4$.}
+{\footnotesize $^\dagger$Recomputed from the centered-moment formula of \cite{DM24} at their stated support; the printed values $0.0033465$ and $0.00057921$ do not match it. $^\ddagger$One-level rows: these are $1$-level density bounds matching the known $1$-level extremal benchmarks of \cite{ILS00,CCM22}; we list them for completeness only and do not claim them as new records. As a sanity check, the same method gives $\limsup \Prob_{\SOe}(m_0 \ge 2) < 0.4324$, consistent with the known $1$-level optimum $\approx 0.4323$ \cite{ILS00}. The exact test functions $(b_1, b_2, b_3)$, cumulants, moments and roots for every row are in the repository; reshaping $\phi$ changes the Fej\'er values by at most $8\%$, and by under $2\%$ for $n \ge 4$.}
 \end{theorem}
 
 \section{Formal Verification in Lean~4}
@@ -166,11 +166,13 @@ Large language models assisted with code generation, Lean~4 proof engineering, a
 
 \begin{thebibliography}{9}
 \bibitem{BCD23} E.~Bo\l dyriew, F.~C.~Cheung, C.~De~Lacey, S.~J.~Miller, et al., \emph{Extending support for the centered moments of the low-lying zeros of cuspidal newforms}, 2023.
+\bibitem{CCM22} E.~Carneiro, A.~Chirre, and M.~B.~Milinovich, \emph{Hilbert spaces and low-lying zeros of $L$-functions}, Adv.\ Math.\ 410 (2022), 108748.
 \bibitem{CFSS26} P.~Cohen, D.~Fiorilli, J.~S\"oze, et al., \emph{Extending the support of the $n$-level density of holomorphic cusp forms}, Algebra \& Number Theory (arXiv:2208.02625), 2026.
 \bibitem{DM24} S.~Dutta and S.~J.~Miller, \emph{Bounding the order of vanishing of $L$-functions via higher centered moments}, 2024.
 \bibitem{ERGR13} A.~Entin, E.~Roditty-Gershon, and Z.~Rudnick, \emph{Low-lying zeros of quadratic Dirichlet $L$-functions, hyper-elliptic curves and random matrix theory}, Geom.\ Funct.\ Anal.\ 23 (2013), 1230--1261.
 \bibitem{Gao14} P.~Gao, \emph{$n$-level density of the low-lying zeros of quadratic Dirichlet $L$-functions}, Int.\ Math.\ Res.\ Not.\ (2014), 1699--1728.
 \bibitem{HM07} C.~P.~Hughes and S.~J.~Miller, \emph{Low-lying zeros of $L$-functions with orthogonal symmetry}, Duke Math.\ J.\ 136 (2007), 115--172.
+\bibitem{ILS00} H.~Iwaniec, W.~Luo, and P.~Sarnak, \emph{Low lying zeros of families of $L$-functions}, Publ.\ Math.\ IH\'ES 91 (2000), 55--131.
 \bibitem{LM23} S.~Li and S.~J.~Miller, \emph{Bounding the vanishing of $L$-functions at the central point}, 2023.
 \end{thebibliography}
 
