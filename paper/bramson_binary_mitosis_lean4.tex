@@ -29,8 +29,8 @@
 \newcommand{\Cov}{\mathrm{Cov}}
 \newcommand{\sigstar}{\sigma_*}
 
-\title[Bramson Fronts for Binary Mitosis \& Steinhaus Prime BRWs in Lean 4]{%
-  Complete Non-Asymptotic Two-Sided Bramson Fronts and Exact Non-Gaussian Steinhaus Prime-Cosine Upper Tails in Lean~4}
+\title[Complete Two-Sided Bramson Fronts for Steinhaus Prime BRWs in Lean 4]{%
+  Complete Non-Asymptotic Two-Sided Bramson Fronts for Gaussian and Non-Gaussian Steinhaus Prime-Cosine Binary Mitosis BRWs in Lean~4}
 
 \author{Richard Kresock}
 \date{December 2026}
@@ -38,15 +38,14 @@
 \begin{document}
 
 \begin{abstract}
-We present a complete, machine-verified, non-asymptotic proof in Lean~4 and Mathlib of two-sided Bramson logarithmic front bounds for homogeneous and inhomogeneous discrete-time binary mitosis branching random walks (BRWs), together with an exact non-Gaussian Steinhaus prime-cosine upper tail, motivated by the dyadic prime-octave decomposition of $\log|\zeta(\tfrac{1}{2}+it)|$ in the Fyodorov--Hiary--Keating (FHK) conjecture.
+We present a complete, machine-verified, non-asymptotic formalization in Lean~4 and Mathlib of two-sided Bramson logarithmic front bounds for homogeneous Gaussian, inhomogeneous Mertens-envelope Gaussian, and exact non-Gaussian Steinhaus prime-cosine discrete-time binary mitosis branching random walks (BRWs), motivated by the dyadic prime-octave decomposition of $\log|\zeta(\tfrac{1}{2}+it)|$ in the Fyodorov--Hiary--Keating (FHK) conjecture.
 For the homogeneous Gaussian recursion $u_{n+1} = 1 - (1 - u_n * \phi_{\sigstar^2})^2$ with $\sigstar^2 = \tfrac{1}{2}\ln 2$ and $u_0 = \mathbf{1}_{(-\infty,0)}$, we verify explicit matching upper and lower bounds pinning the front at $m_n = n\ln 2 - \tfrac{3}{4}\ln n$ for all $n \ge 1$, together with a diffusive right-tail lower bound $c\,y\,e^{-2y}\exp(-y^2 / (2\sigstar^2(n-\sqrt{n})))$ for all $n \ge 16$ and $y \ge 1$.
-We generalize both sides of the theorem to arbitrary inhomogeneous step-variance sequences $\{\sigma_k^2\}_{k \ge 0}$ satisfying a real-prime Mertens shell envelope $\tfrac{7}{10}\sigstar^2 \le \sigma_k^2 \le \tfrac{7}{4}\sigstar^2$ and $|\sum_{j<n}(\sigma_j^2 - \sigstar^2)| \le \tfrac{1}{4}$, proving complete two-sided front bounds around $\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n$ for all $n \ge 1$.
-We then remove the Gaussian step approximation altogether for the upper tail: defining the true non-Gaussian Steinhaus prime-cosine binary mitosis recursion via iterated one-dimensional convolutions against $\cos(\theta_p)/\sqrt{p}$, we prove exact pointwise domination of single-prime Steinhaus convolution by Gaussian convolution on the tilted Gaussian-derivative kernel and establish the non-asymptotic Bramson upper tail $u_n^{\mathrm{prime}}(\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n + y) \le 80{,}000\,(1+y)\,e^{-2y}$ for all $n \ge 1$ and $y \ge 0$.
+We generalize both sides to arbitrary inhomogeneous step-variance sequences $\{\sigma_k^2\}_{k \ge 0}$ satisfying a real-prime Mertens shell envelope $\tfrac{7}{10}\sigstar^2 \le \sigma_k^2 \le \tfrac{7}{4}\sigstar^2$ and $|\sum_{j<n}(\sigma_j^2 - \sigstar^2)| \le \tfrac{1}{4}$, proving complete two-sided front bounds around $\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n$ for all $n \ge 1$.
+We then remove the Gaussian step approximation altogether on \emph{both} sides: defining the exact non-Gaussian Steinhaus prime-cosine binary mitosis recursion via iterated one-dimensional convolutions against $\cos(\theta_p)/\sqrt{p}$, we prove (i) exact single-prime upper domination on the tilted Gaussian-derivative kernel giving $u_n^{\mathrm{prime}}(\tfrac{n}{2}\ln 2 + V_n - \tfrac{3}{4}\ln n + y) \le 80{,}000\,(1+y)\,e^{-2y}$ for all $n \ge 1, y \ge 0$, and (ii) a matching single-prime lower comparison via a self-contained modified Bessel/Riccati ODE engine, an exact Jensen-squared shell fold, and a zero-measure-theory quadratic-parabola tilting base case, pinning the exact non-Gaussian Steinhaus Bramson front from both above and below for every $n \ge 1$ under the Mertens plus quartic envelope $\sum_{j<n}\sum_{p \in P_j} p^{-2} \le \tfrac{1}{2}$ (explicitly certified for the real prime shells $P_1 = \{2,3,5,7\}$ and $P_2 = \{11,\dots,53\}$).
 
-Our lower-tail formalization introduces a shifted-Gaussian subsolution centered at $Y - 1$ inside an exact zero-drift variance-clock gauge $x = 2V_n + z$, canceling the $O(1/(sY))$ barrier drift mismatch identically while an additive convex term $\tfrac{1}{4}e^{-X}$ absorbs the quadratic nonlinearity globally.
-Our non-Gaussian Steinhaus formalization introduces a linearly-growing intermediate cap supersolution combined with hyperbolic Pad\'e inequalities and three shifted-Taylor polynomial certificates.
-All proofs use zero \texttt{sorry} placeholders, zero finite-step numerical lookup tables, and only the standard Lean~4 axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
-Complementing the formal theorems, we derive the acoustic $1/f$ pink-noise spectrum of prime frequencies and report a Riemann--Siegel numerical study across $4{,}000$ unit intervals up to $T = 10^8$, showing unit octave regression gain ($\beta_k = 1.000 \pm 0.004$) and $r = 0.953$--$0.958$ correlation between local maxima of $\log|\zeta(\tfrac{1}{2}+it)|$ and the truncated prime-octave wave.
+All formal proofs use zero \texttt{sorry} placeholders, zero finite-step numerical lookup tables, and exclusively the standard Lean~4 axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}).
+Complementing the formalization, we derive the acoustic $1/f$ pink-noise spectrum of prime frequencies and report calibrated Riemann--Siegel numerical studies up to $T = 10^{14}$ ($130{,}000$ unit windows), pairing real $\log|\zeta(\tfrac{1}{2}+it)|$ maxima against matched-length Steinhaus random Euler products and Haar $\mathrm{CUE}(N)$ characteristic polynomials.
+The offset between real zeta and matched random Euler product maxima remains constant ($+0.312 \pm 0.005$) across four orders of magnitude in $T$, with $q_{99}$ matching to $0.003$ at $T = 10^{14}$, confirming that the observed finite-height drift relative to $\ln\ln T - \tfrac{3}{4}\ln\ln\ln T$ is a shared finite-height offset rather than a departure from the random Euler product or CUE models.
 \end{abstract}
 
 \maketitle
@@ -94,20 +93,21 @@ Our contributions are fivefold:
         Using an exact zero-drift variance-clock gauge $x = 2V_n + z$ with cumulative Mertens weight $e^{-2\Delta_n}$, we prove matching upper and lower Bramson bounds for \emph{any} inhomogeneous variance sequence $\{\sigma_k^2\}$ inside the real-prime Mertens envelope $\tfrac{7}{10}\sigstar^2 \le \sigma_k^2 \le \tfrac{7}{4}\sigstar^2$ and $|\Delta_n| \le \tfrac{1}{4}$ (Theorems~\ref{thm:inhomog-upper}, \ref{thm:inhomog-lower-tail}, \ref{thm:inhomog-front}, and Corollary~\ref{cor:inhomog-two-sided}).
   \item \textbf{Sub-Gaussian Euler-product shells from first principles (Module 7):}
         Without invoking Bessel function libraries, we prove via a double mean-value argument that every Steinhaus prime harmonic $\cos(\theta_p)/\sqrt{p}$ is strictly sub-Gaussian with variance $1/(2p)$, and certify that the first two real dyadic prime shells $P_1 = \{2,3,5,7\}$ and $P_2 = \{11,\dots,53\}$ lie strictly inside our Mertens envelope (Theorems~\ref{thm:subgaussian} and \ref{thm:real-shells}).
-  \item \textbf{Exact non-Gaussian Steinhaus prime-cosine Bramson upper tail (Module 10):}
-        Removing the Gaussian step approximation from the upper-tail recursion entirely, we prove exact pointwise domination of single-prime Steinhaus cosine convolution by Gaussian convolution on the tilted Gaussian-derivative kernel (Theorem~\ref{thm:steinhaus-single}) and establish the non-asymptotic $-\tfrac{3}{4}\ln n$ Bramson upper tail for the true non-Gaussian Steinhaus prime-cosine binary mitosis BRW across arbitrary finite prime shells in the Mertens envelope (Theorems~\ref{thm:steinhaus-upper} and \ref{thm:steinhaus-real-shells}).
-  \item \textbf{Acoustic $1/f$ pink-noise bridge and Riemann--Siegel benchmark:}
-        We explain how the Prime Number Theorem turns \eqref{eq:prime-wave} into exact $1/f$ pink noise ($S(\omega)\,d\omega = d\omega/(2\omega)$) and verify via OpenMP C99 Riemann--Siegel evaluations across $4{,}000$ unit windows up to $T = 10^8$ that real $\log|\zeta(\tfrac{1}{2}+it)|$ exhibits unit gain $\beta_k = 1.000 \pm 0.004$ in every prime octave and $r = 0.953$--$0.958$ window-maxima correlation with the prime-octave wave.
+  \item \textbf{Complete two-sided exact non-Gaussian Steinhaus prime-cosine Bramson front (Modules 10 \& 11):}
+        Removing the Gaussian step approximation from \emph{both} sides of the recursion, we prove exact pointwise upper domination on the tilted Gaussian-derivative kernel (Theorem~\ref{thm:steinhaus-single}) and the non-Gaussian $-\tfrac{3}{4}\ln n$ Bramson upper tail (Theorems~\ref{thm:steinhaus-upper} and \ref{thm:steinhaus-real-shells}), together with a matching single-prime lower comparison via a self-contained Bessel/Riccati ODE engine (Theorem~\ref{thm:steinhaus-lower-single}), an exact Jensen-squared shell fold, and a quadratic-parabola tilting base case yielding the complete two-sided non-Gaussian Steinhaus Bramson front for all $n \ge 1$ (Theorems~\ref{thm:steinhaus-lower-tail}, \ref{thm:steinhaus-front}, Corollary~\ref{cor:steinhaus-two-sided}, and Theorem~\ref{thm:steinhaus-quartic}).
+  \item \textbf{Acoustic $1/f$ pink-noise bridge and calibrated Riemann--Siegel / Euler / CUE benchmark:}
+        We explain how the Prime Number Theorem turns \eqref{eq:prime-wave} into exact $1/f$ pink noise ($S(\omega)\,d\omega = d\omega/(2\omega)$), verify unit gain $\beta_k = 1.000 \pm 0.004$ and $r = 0.953$--$0.958$ window-maxima correlation up to $T = 10^8$, and extend the benchmark to $T = 10^{14}$ ($130{,}000$ windows) paired against matched-length Steinhaus random Euler products and Haar $\mathrm{CUE}(N)$ characteristic polynomials.
 \end{enumerate}
 
-\begin{remark}[Honest Scope and Remaining Bridges]
-All theorems stated in Sections~\ref{sec:gauge}--\ref{sec:steinhaus} are unconditionally verified in Lean~4 for both Gaussian binary mitosis recursions \eqref{eq:mitosis-rec} (two-sided) and the exact non-Gaussian Steinhaus prime-cosine recursion (upper tail).
-Three deeper bridges separating these formalized theorems from a complete formal proof of the FHK conjecture \eqref{eq:fhk} for deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ remain open:
+\begin{remark}[Honest Scope, Formalization Nature, and Remaining Bridges]
+This paper is primarily a formalization and proof-engineering contribution: the asymptotic Bramson $-\tfrac{3}{4}\ln n$ front for branching random walks is classical \cite{Bramson78,Bramson83}, and the FHK conjecture for $\log|\zeta(\tfrac{1}{2}+it)|$ was proved analytically in \cite{ABBRS19,ABRS23}.
+Our contribution is a completely self-contained, zero-table, non-asymptotic Lean~4 + Mathlib formalization of two-sided Bramson fronts for both Gaussian and exact non-Gaussian Steinhaus prime-cosine binary mitosis BRWs.
+Two deeper analytic bridges separating these formalized tree recursions from a complete formal proof of \eqref{eq:fhk} for deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ remain open:
 \begin{enumerate}
-  \item proving the matching non-Gaussian Steinhaus prime-cosine \emph{lower} tail inside the Lean~4 recursion (closing the lower-tail counterpart to Module~10);
-  \item coupling the dyadic tree hierarchy to overlapping frequency-band correlations of the randomized Euler product (Harper's model); and
-  \item passing from randomized prime phases to deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ on $[T, 2T]$.
+  \item coupling the dyadic binary tree hierarchy to overlapping frequency-band correlations of the randomized Euler product (Harper's model); and
+  \item passing from randomized Steinhaus prime phases to deterministic $\log|\zeta(\tfrac{1}{2}+it)|$ on $[T, 2T]$.
 \end{enumerate}
+AI coding assistants were used to help draft Lean~4 proof scripts, algebraic simplifications, and C99 benchmark harnesses; all formal claims are independently checked by the Lean~4 kernel (\texttt{AxiomCheck.lean}).
 \end{remark}
 
 \section{Models and the Exact Zero-Drift Variance-Clock Gauge}\label{sec:gauge}
@@ -382,6 +382,8 @@ Module & File & Main Theorems & Verified Scope \\
 8 & \texttt{BinaryMitosisLowerTail.lean} & Thms.~23--24b & Homogeneous lower tail + two-sided Bramson front \\
 9 & \texttt{InhomogeneousPrimeLowerTail.lean} & Thms.~25--26b & Mertens inhomogeneous lower tail + two-sided front \\
 10 & \texttt{SteinhausPrimeMitosis.lean} & Thms.~27--29 & Exact non-Gaussian Steinhaus prime-cosine upper tail + $P_1, P_2$ \\
+11a & \texttt{SteinhausPrimeLowerTail.lean} & Thm.~30 & Bessel/Riccati engine + single-prime Steinhaus lower comparison \\
+11b & \texttt{SteinhausPrimeLowerTailFull.lean} & Thms.~31--33 & Complete two-sided non-Gaussian Steinhaus front + $P_1, P_2$ quartic \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -463,6 +465,52 @@ and in the standard frame (\texttt{steinhaus\_prime\_shell\_bramson\_standard\_f
 The actual prime lists $P_1 = [2,3,5,7]$ and $P_2 = [11,13,17,19,23,29,31,37,41,43,47,53]$ satisfy every hypothesis of Theorem~\ref{thm:steinhaus-upper} (all elements $\ge 2$, $\sigma^2(P_1) = \tfrac{247}{420} \le \tfrac{7}{4}\sigstar^2$, $\sigma^2(P_2) \le \tfrac{7}{4}\sigstar^2$, and $|\Delta_1^{\mathrm{prime}}|, |\Delta_2^{\mathrm{prime}}| \le \tfrac{1}{4}$).
 \end{theorem}
 
+\subsection{Complete Non-Gaussian Steinhaus Lower Tail and Two-Sided Front (Module~11)}
+Modules~11a and~11b (\texttt{SteinhausPrimeLowerTail.lean} and \texttt{SteinhausPrimeLowerTailFull.lean}) close the matching non-Gaussian lower tail inside the exact Steinhaus prime-cosine recursion \eqref{eq:steinhaus-rec}, requiring only the cumulative quartic prime budget
+\[
+  Q_n^{\mathrm{prime}} := \sum_{j=0}^{n-1} \sum_{p \in P_j} \frac{1}{p^2} \;\le\; \frac{1}{2}.
+\]
+Note that for all primes combined, $\sum_{p \ge 2} p^{-2} = P(2) \approx 0.452247 < \tfrac{1}{2}$, so the quartic hypothesis holds automatically for \emph{every} disjoint partition of the primes!
+
+\begin{theorem}[Single-Prime Steinhaus Lower Comparison; \texttt{steinhaus\_single\_prime\_subsol\_ge}]\label{thm:steinhaus-lower-single}
+For every integer $p \ge 2$, every variance $v \ge 40$, and all $c, x \in \R$ with $\tfrac{59}{60 p} \le x + c \le 2v + 1$, the shifted-Gaussian subsolution kernel $K_{v,c}(y) = e^{-2y}\,h(y+c)\exp(-(y+c-\tfrac{5}{4})^2/(2v))$ satisfies
+\[
+  \mathcal{C}_p\bigl[K_{v,c}\bigr](x) \;\ge\; e^{-5/p^2}\bigl(K_{v,c} * \phi_{1/(2p)}\bigr)(x).
+\]
+\end{theorem}
+
+The proof of Theorem~\ref{thm:steinhaus-lower-single} builds a self-contained modified Bessel/Riccati ODE engine ($I_0, I_1$, $R(a) = I_1(a)/I_0(a)$, $R'(a) = 1 - R(a)/a - R(a)^2$) from \texttt{intervalIntegral} without external special-function axioms, establishing $I_0(a) \ge \exp(a^2/4 - a^4/64)$ for $a \le 4$ and sharp rational lower bounds for $R(a)$.
+To fold Theorem~\ref{thm:steinhaus-lower-single} across an arbitrary finite shell $P_n$ while absorbing the quadratic mitosis loss $-q^2$ without introducing a new kernel, Module~11b introduces three ingredients:
+\begin{enumerate}
+  \item \textbf{Cutoff subsolution $v_{\mathrm{sub}}^{\mathrm{S}}$:} We define $v_{\mathrm{sub}}^{\mathrm{S}}(\varepsilon, t, \Delta, Q, z) := \varepsilon\,\max(0, F(t,\Delta,Q,z) - G_{\mathrm{cut}}(t,\Delta,z))$ for $z + b(t) > 0$ (and $0$ otherwise), where $G_{\mathrm{cut}}$ is a shifted Module~10 upper-tail supersolution ($z + 5$) scaled by $1/250$. Whenever $F > G_{\mathrm{cut}}$, the cutoff forces $z + b(t+r) \le 2v(t)$, activating Theorem~\ref{thm:steinhaus-lower-single} automatically while preserving $G_{\mathrm{cut}} \le \tfrac{1}{2} F$ on the diffusive bulk $1 \le X \le \sqrt{v(t)} + \tfrac{5}{4}$.
+  \item \textbf{Exact Jensen-squared shell fold:} Using the Term~2 uniform surplus $(1 + r/10)$ and $(v_{\mathrm{sub}}^{\mathrm{S}})^2 \le 180\varepsilon^2 T_2$, each single-prime step produces a positive quadratic surplus $(r_p / (1800\varepsilon))(v_{\mathrm{sub}}^{\mathrm{S}})^2$. Applying Jensen's inequality $\mathcal{C}_p[f^2] \ge (\mathcal{C}_p[f])^2$ inductively over any finite list $P$ accumulates the exact shell quadratic surplus $e^{-4\sigma^2(P)}((\sigma^2(P)/\sigstar^2)/(1800\varepsilon))v^2$, which dominates $-q^2$ in $2q - q^2$ for all $\varepsilon \le 10^{-5}$.
+  \item \textbf{Zero-measure-theory quadratic-parabola tilting base case:} Defining the tilted parabola kernel $\Pi_{\lambda,R,\mu,s}(y) := e^{-\lambda(y+R)}(1 - ((y - \mu + R/2)/(R/2))^2 - s)$, the exact closed-form identity $\mathcal{C}_p[\Pi_{\lambda,R,\mu,s}] = I_0(a)\,\Pi_{\lambda,R,\mu + R(a)/\sqrt{p},\, s + \mathrm{var}_p/(R/2)^2}$ (using $I_0 \ge 1$) yields a global lower bound on $u_n^{\mathrm{prime}}$ for every $n \ge 0$ without invoking multi-dimensional measure theory. Choosing $\lambda = 20, R = 60$ closes the base case at $n = 145$ ($\varepsilon_S = e^{-22000}$), and $\lambda = 10^5$ closes all small steps $1 \le n \le 144$ ($c_{0S} = e^{-8 \times 10^{11}}$).
+\end{enumerate}
+
+\begin{theorem}[Non-Gaussian Steinhaus Diffusive Lower Tail; \texttt{steinhaus\_prime\_shell\_bramson\_lower\_tail\_diffusive}]\label{thm:steinhaus-lower-tail}
+Let $\{P_k\}_{k \ge 0}$ be any sequence of finite lists of integers $p \ge 2$ satisfying $\tfrac{7}{10}\sigstar^2 \le \sigma^2(P_k) \le \tfrac{7}{4}\sigstar^2$, $|\Delta_k^{\mathrm{prime}}| \le \tfrac{1}{4}$, and $Q_k^{\mathrm{prime}} \le \tfrac{1}{2}$ for all $k \ge 0$.
+Then for every $n \ge 145$ and every $1 \le y \le \sqrt{V_n^{\mathrm{prime}} - \sqrt{\sigstar^2 V_n^{\mathrm{prime}}}}$,
+\[
+  u_n^{\mathrm{prime}}\!\left(\frac{n}{2}\ln 2 + V_n^{\mathrm{prime}} - \frac{3}{4}\ln n + y\right)
+  \;\ge\; \frac{\varepsilon_S}{200}\,y\,e^{-2y}\,\exp\!\left(-\frac{y^2}{2\bigl(V_n^{\mathrm{prime}} - \sqrt{\sigstar^2 V_n^{\mathrm{prime}}}\bigr)}\right).
+\]
+\end{theorem}
+
+\begin{theorem}[Non-Gaussian Steinhaus Uniform Front Lower Bound; \texttt{steinhaus\_prime\_shell\_bramson\_front\_lower\_bound}]\label{thm:steinhaus-front}
+Under the hypotheses of Theorem~\ref{thm:steinhaus-lower-tail}, for every $n \ge 1$ and every $y \le 0$,
+\[
+  u_n^{\mathrm{prime}}\!\left(\frac{n}{2}\ln 2 + V_n^{\mathrm{prime}} - \frac{3}{4}\ln n + y\right) \;\ge\; c_{0S} > 0.
+\]
+\end{theorem}
+
+\begin{corollary}[Complete Two-Sided Non-Gaussian Steinhaus Bramson Front; \texttt{steinhaus\_prime\_shell\_bramson\_two\_sided\_front}]\label{cor:steinhaus-two-sided}
+Under the hypotheses of Theorem~\ref{thm:steinhaus-lower-tail}, Theorems~\ref{thm:steinhaus-upper}, \ref{thm:steinhaus-front}, and \ref{thm:steinhaus-lower-tail} hold simultaneously, pinning the exact non-Gaussian Steinhaus prime-cosine binary mitosis front at $\tfrac{n}{2}\ln 2 + V_n^{\mathrm{prime}} - \tfrac{3}{4}\ln n + O(1)$ for every $n \ge 1$.
+\end{corollary}
+
+\begin{theorem}[Real Prime Shells $P_1, P_2$ Quartic Check; \texttt{real\_steinhaus\_shells\_1\_2\_verify\_quartic}]\label{thm:steinhaus-quartic}
+The real dyadic prime shells $P_1 = [2,3,5,7]$ and $P_2 = [11,13,\dots,53]$ satisfy $\sum_{p \in P_1} p^{-2} + \sum_{p \in P_2} p^{-2} \le \tfrac{1}{2}$.
+\end{theorem}
+
 \section{Acoustic $1/f$ Pink-Noise Spectrum and Riemann--Siegel Benchmark}\label{sec:acoustic}
 
 To test how closely the binary mitosis octave hierarchy mirrors the true deterministic zeta function $\log|\zeta(\tfrac{1}{2}+it)|$, we observe a direct acoustic identity.
@@ -526,10 +574,35 @@ $[6.0, 9.9)$ & 2,174 & 0.24112 & 0.24122 & 1.0004 & 0.3385 \\
 \end{tabular}
 \end{table}
 
+\subsection{Calibrated High-Height Comparison ($T = 10^{10}$ to $10^{14}$): Zeta vs.\ Random Euler Product vs.\ CUE}
+At accessible heights $T \in [10^8, 10^{14}]$, $\ln\ln\ln T$ varies only from $1.07$ to $1.24$, so raw medians of $M(t_0)$ compared against the asymptotic formula $\ln\ln T - \tfrac{3}{4}\ln\ln\ln T$ show a mild downward finite-height drift ($-0.76$ to $-0.86$).
+To test whether this drift is a genuine departure from the FHK mechanism or a universal finite-height offset, we evaluated $130{,}000$ unit windows of real $\log|\zeta(\tfrac{1}{2}+it)|$ via double-double-phase Riemann--Siegel evaluation ($100{,}000$ at $T = 10^{10}$, $25{,}000$ at $T = 10^{12}$, $5{,}000$ at $T = 10^{14}$) and paired them directly against (i) $20{,}000$ unit windows of the matched-length Steinhaus random Euler product $\sum_{p \le P_{\max}} \mathrm{Re}(e^{i(\theta_p + t\ln p)}/\sqrt{p} + \tfrac{1}{2}e^{2i(\theta_p + t\ln p)}/p)$ with $P_{\max} = \lfloor\sqrt{T/(2\pi)}\rfloor$, and (ii) $20{,}000$ exact Haar $\mathrm{CUE}(N)$ characteristic polynomials with matched matrix size $N = \mathrm{round}(\ln(T/(2\pi)))$ ($N = 21, 26, 30$).
+A separate zoom-refinement check ($4\times/16\times$ finer grids) confirmed that $128$-point grid sampling biases medians by only $+0.0003$ (flat across heights).
+
+Table~\ref{tab:calibrated-cue} shows the result: the median offset between real $\log|\zeta(\tfrac{1}{2}+it)|$ and the matched Steinhaus random Euler product is \textbf{constant} ($+0.312 \pm 0.005$) across four orders of magnitude in $T$, while the $99$th percentile $q_{99}$ agrees with the matched Euler product to $0.003$ at $T = 10^{14}$ ($3.9316$ vs.\ $3.9350$).
+Similarly, $\mathrm{CUE}(N)$ tracks real zeta within $-0.04$ to $-0.08$ at the median across all three heights.
+Thus, the observed finite-height drift relative to $\ln\ln T - \tfrac{3}{4}\ln\ln\ln T$ is shared identically by the random Euler product and $\mathrm{CUE}(N)$ models.
+
+\begin{table}[t]
+\centering
+\caption{Calibrated unit-window maxima of $\log|\zeta(\tfrac{1}{2}+it)|$ ($130{,}000$ windows total) paired against matched-length Steinhaus random Euler products ($P_{\max} = \sqrt{T/(2\pi)}$) and exact Haar $\mathrm{CUE}(N)$ ($N = \mathrm{round}(\ln(T/(2\pi)))$, $20{,}000$ samples each).}
+\label{tab:calibrated-cue}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$T$ & $N$ & $\mathrm{med}(\zeta)$ & $\mathrm{med}(\mathrm{Euler})$ & $\mathrm{med}(\mathrm{CUE})$ & $\zeta - \mathrm{Euler}$ & $\zeta - \mathrm{CUE}$ & $q_{99}(\zeta)$ & $q_{99}(\mathrm{Euler})$ \\
+\midrule
+$10^{10}$ & 21 & 1.4706 & 1.1535 & 1.5290 & $+0.3171$ & $-0.0584$ & 3.5545 & 3.5299 \\
+$10^{12}$ & 26 & 1.5809 & 1.2733 & 1.6559 & $+0.3076$ & $-0.0750$ & 3.7188 & 3.6887 \\
+$10^{14}$ & 30 & 1.6767 & 1.3645 & 1.7202 & $+0.3122$ & $-0.0435$ & 3.9316 & 3.9350 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Formal Verification and Reproducibility}\label{sec:repro}
 
 All Lean~4 modules, axiom audits, and standalone C99 verification programs are publicly available at \url{https://github.com/rj778855/zeta-zero-certificates}.
-To reproduce the complete formal verification (Lean~4.34 with Mathlib, $10$ modules, $29$ theorems, $51$ declarations):
+To reproduce the complete formal verification (Lean~4.34 with Mathlib, $12$ modules / $13$ source files, $71$ audited declarations in \texttt{AxiomCheck.lean}):
 \begin{verbatim}
   lake build ZetaZeroCertificates
   lake env lean AxiomCheck.lean

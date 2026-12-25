@@ -11,4 +11,5 @@ public import ZetaZeroCertificates.BinaryMitosisLowerTail
 public import ZetaZeroCertificates.InhomogeneousPrimeLowerTail
 public import ZetaZeroCertificates.SteinhausPrimeMitosis
 public import ZetaZeroCertificates.SteinhausPrimeLowerTail
+public import ZetaZeroCertificates.SteinhausPrimeLowerTailFull
 public import ZetaZeroCertificates.Paper1Tables
