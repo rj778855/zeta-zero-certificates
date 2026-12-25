@@ -617,8 +617,9 @@ $10^{14}$ & 30 & 1.6767 & 1.3645 & 1.7202 & $+0.3122$ & $-0.0435$ & 3.9316 & 3.9
 \end{tabular}
 \end{table}
 
-To reach extreme right-tail quantiles ($q_{99.9}, q_{99.99}$) efficiently at high $T$, we also implemented a $10$th-order Taylor-binned Odlyzko--Sch\"onhage radix-2 FFT Riemann--Siegel evaluator ($4\times$ oversampled, $N_{\mathrm{FFT}} = 16{,}384$, $128$-bit \texttt{long double} phase reduction), self-verified against direct Riemann--Siegel to $\max|Z_{\mathrm{FFT}} - Z_{\mathrm{dir}}| = 1.40 \times 10^{-11}$.
-At $T = 10^{12}$ ($25{,}600$ unit windows evaluated in $30.9\text{ s}$), it yields $\mathrm{med} = 1.5771$, $q_{99} = 3.7438$, $q_{99.9} = 4.3733$, $q_{99.99} = 4.8249$, and $\max = 5.0967$.
+To reach extreme right-tail quantiles ($q_{99.9}, q_{99.99}$) efficiently at high $T$, we also implemented a $10$th-order Taylor-binned Odlyzko--Sch\"onhage radix-2 FFT Riemann--Siegel evaluator ($4\times$ oversampled, $N_{\mathrm{FFT}} = 16{,}384$, $128$-bit \texttt{long double} phase reduction), self-verified against direct Riemann--Siegel to $\max|Z_{\mathrm{FFT}} - Z_{\mathrm{dir}}| \le 3.25 \times 10^{-11}$.
+At $T = 10^{12}$ ($25{,}600$ unit windows in $30.9\text{ s}$), it yields $\mathrm{med} = 1.5771$, $q_{99} = 3.7438$, $q_{99.9} = 4.3733$, $q_{99.99} = 4.8249$, and $\max = 5.0967$.
+At $T = 10^{14}$ ($102{,}400$ unit windows in $1{,}119.8\text{ s}$), it yields $\mathrm{med} = 1.6725$, $q_{99} = 3.8770$, $q_{99.9} = 4.4935$, $q_{99.99} = 4.9671$, and $\max = 5.2148$ ($|\zeta(\tfrac{1}{2}+it)| \approx 184.0$); notably, the $q_{99.9}$ shift from $10^{12}$ to $10^{14}$ is $+0.1202$, matching the asymptotic FHK shift $\Delta(\ln\ln T - \tfrac{3}{4}\ln\ln\ln T) = +0.1202$.
 
 \section{Formal Verification and Reproducibility}\label{sec:repro}
 
